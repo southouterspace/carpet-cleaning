@@ -31,6 +31,7 @@ const widths = photo?.image
     src={photo.image}
     alt={photo.alt}
     formats={["avif", "webp"]}
+    fallbackFormat="webp"
     widths={widths}
     sizes={sizes}
     width={photo.width}
