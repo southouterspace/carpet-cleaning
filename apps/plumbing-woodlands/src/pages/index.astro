@@ -8,6 +8,7 @@ import Hero from "../components/Hero.astro"
 import ServiceRows from "../components/ServiceRows.astro"
 import Areas from "../components/Areas.astro"
 import { site } from "../site.config"
+import { photos } from "../photos"
 
 const title = `Plumber in The Woodlands, TX | Slab Leaks, Water Heaters | ${site.name}`
 const description = `Plumbing in The Woodlands, TX: slab leaks, attic water heaters and tankless, polybutylene repipes, drains, sewer lines and gas lines. Tell us what's wrong; a local plumber replies.`
@@ -32,6 +33,7 @@ const villages = [
     heading="Plumbers for The Woodlands, TX"
     lead="Slab leaks, attic water heaters, polybutylene and the roots of fifty-year-old pines. Tell us what's happening and a local plumber gets back to you about a time and a price."
     villages={villages}
+    photo={photos.hero}
   />
   <Facts site={site} heading="Plumbing in The Woodlands at a glance" />
   <ServiceRows site={site} heading="What we fix" />
