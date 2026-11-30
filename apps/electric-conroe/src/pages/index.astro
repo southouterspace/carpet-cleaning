@@ -9,6 +9,7 @@ import Hero from "../components/Hero.astro"
 import Triage from "../components/Triage.astro"
 import Areas from "../components/Areas.astro"
 import { site } from "../site.config"
+import { photos } from "../photos"
 
 const title = `Electrician in Conroe, TX | Repairs, Panels, Generators | ${site.name}`
 const description = `Electricians in Conroe, TX: breakers that keep tripping, dead outlets, panel upgrades, generator hookups, EV chargers, lighting and rewiring. Tell us what's happening.`
@@ -26,6 +27,7 @@ const jsonld = pageGraph(
     kicker="Conroe · Shenandoah · Oak Ridge North"
     heading="Electrician in Conroe, TX"
     lead="Tripping breakers, dead outlets and flickering lights, plus panel upgrades, generator hookups and EV chargers. Describe what's happening and a local electrician gets back to you."
+    photo={photos.hero}
   />
   <Triage />
   <QuoteForm site={site} />
