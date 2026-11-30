@@ -9,6 +9,7 @@ import Hero from "../components/Hero.astro"
 import PipeAge from "../components/PipeAge.astro"
 import Areas from "../components/Areas.astro"
 import { site } from "../site.config"
+import { photos } from "../photos"
 
 const title = `Plumber in Conroe, TX | Leaks, Water Heaters, Drains | ${site.name}`
 const description = `Plumbing repair in Conroe, TX: burst pipes, water heaters, clogged drains, slab leaks, sewer lines and gas lines. Tell us what's wrong and a local plumber gets back to you.`
@@ -24,6 +25,7 @@ const jsonld = pageGraph(
   <Hero
     site={site}
     shutoff
+    photo={photos.hero}
     heading="Plumber in Conroe, TX"
     lead="Leaks, water heaters, clogs, slab leaks and sewer lines, in older homes near downtown and new builds off I-45. Tell us what's going on and a local plumber gets back to you with a time and a price."
   />

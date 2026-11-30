@@ -1,10 +1,14 @@
 ---
 /**
  * Conroe plumbing hero: deep blue band, heading left and a "water off
- * first" card on the right on wide screens. Call buttons show only when the
- * phoneCalls flag is on.
+ * first" card on the right on wide screens. With a photo: on phones the photo
+ * is a band above the blue copy; on wide screens it fills the hero and the
+ * copy and card sit over the empty wall on its left. Call buttons show only
+ * when the phoneCalls flag is on.
  */
 import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+import SitePhoto from "@carpet/ui/SitePhoto.astro"
+import { showPhoto, type PhotoSlot } from "@carpet/ui/photo"
 
 interface Props {
   site: SiteConfig
@@ -12,12 +16,16 @@ interface Props {
   lead: string
   /** Show the shut-off card (home page only). */
   shutoff?: boolean
+  /** Full-bleed hero photo. It needs open space on its left for the copy. */
+  photo?: PhotoSlot
 }
-const { site, heading, lead, shutoff = false } = Astro.props
+const { site, heading, lead, shutoff = false, photo } = Astro.props
 const phone = callNumber(site)
+const hasPhoto = showPhoto(site, photo)
 ---
 
-<section class="ph">
+<section class:list={["ph", { "ph--photo": hasPhoto }]}>
+  {hasPhoto && <div class="ph__bg"><SitePhoto site={site} photo={photo} priority sizes="100vw" /></div>}
   <div class:list={["wrap", { ph__in: shutoff }]}>
     <div>
       <h1>{heading}</h1>
@@ -62,4 +70,25 @@ const phone = callNumber(site)
   .ph__card ol { margin: 0; padding-left: 1.25rem; }
   .ph__card li { margin: .35rem 0; }
   @media (min-width: 54rem) { .ph__in { grid-template-columns: 1.3fr 1fr; } .ph { padding: 4rem 0; } }
+
+  /* Phones and tablets: the photo is a band above the blue copy. */
+  .ph--photo { padding-top: 0; }
+  .ph__bg { margin-bottom: 2.25rem; }
+  .ph__bg :global(img) { display: block; width: 100%; height: auto; border-radius: 0; }
+  /* Wide screens: the photo fills the hero; copy and card sit over the bare tile wall on its left. */
+  @media (min-width: 64rem) {
+    .ph--photo { position: relative; isolation: isolate; padding: 4.5rem 0; background: #f7f4ee; color: var(--ink); border-bottom: 6px solid var(--accent-dark); }
+    .ph--photo .ph__bg { position: absolute; inset: 0; z-index: -1; margin: 0; }
+    .ph--photo .ph__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(247 244 238 / .93) 0, rgb(247 244 238 / .78) 38%, rgb(247 244 238 / 0) 60%); }
+    .ph__bg :global(picture) { display: block; height: 100%; }
+    .ph__bg :global(img) { height: 100%; object-fit: cover; object-position: 100% 60%; }
+    .ph--photo .ph__in { grid-template-columns: none; justify-items: start; }
+    .ph--photo .ph__in > * { max-width: 31rem; }
+    .ph--photo h1 { color: var(--accent-dark); }
+    .ph--photo .ph__lead { color: var(--ink); }
+    .ph--photo .ph__btn--line { color: var(--accent-dark); border-color: var(--accent-dark); }
+    .ph--photo .ph__btn--line:hover, .ph--photo .ph__btn--line:focus-visible { background: rgb(255 255 255 / .6); }
+    .ph--photo :focus-visible { outline-color: var(--accent-dark); }
+    .ph--photo .ph__card { box-shadow: 0 8px 24px rgb(13 24 36 / 14%); }
+  }
 </style>
