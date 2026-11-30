@@ -2,9 +2,13 @@
 /**
  * Conroe electric hero: light warm background, oversized heading with an
  * orange underline bar, buttons stacked under it. Call button only when the
- * phoneCalls flag is on.
+ * phoneCalls flag is on. With a photo: on wide screens the photo fills the
+ * hero and the copy sits over its open left wall; on phones the photo is a
+ * band above the copy.
  */
 import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+import SitePhoto from "@carpet/ui/SitePhoto.astro"
+import { showPhoto, type PhotoSlot } from "@carpet/ui/photo"
 
 interface Props {
   site: SiteConfig
@@ -12,12 +16,16 @@ interface Props {
   lead: string
   /** Small label above the heading. */
   kicker?: string
+  /** Full-bleed hero photo. It needs open space on its left for the copy. */
+  photo?: PhotoSlot
 }
-const { site, heading, lead, kicker } = Astro.props
+const { site, heading, lead, kicker, photo } = Astro.props
 const phone = callNumber(site)
+const hasPhoto = showPhoto(site, photo)
 ---
 
-<section class="eh">
+<section class:list={["eh", { "eh--photo": hasPhoto }]}>
+  {hasPhoto && <div class="eh__bg"><SitePhoto site={site} photo={photo} priority sizes="100vw" /></div>}
   <div class="wrap">
     {kicker && <p class="eh__kick">{kicker}</p>}
     <h1>{heading}</h1>
@@ -37,4 +45,20 @@ const phone = callNumber(site)
   .eh__lead { font-size: 1.15rem; max-width: 40rem; color: var(--ink-soft); }
   .eh__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
   @media (min-width: 52rem) { .eh { padding: 4.5rem 0 3.5rem; } .eh h1 { font-size: 3.2rem; } }
+
+  /* Phones: the photo is a band above the copy. */
+  .eh--photo { padding-top: 0; }
+  .eh__bg { margin-bottom: 2rem; }
+  .eh__bg :global(img) { display: block; width: 100%; height: auto; border-radius: 0; }
+  /* Wider screens: the photo fills the hero; the copy sits over the bare garage wall on its left. */
+  @media (min-width: 64rem) {
+    .eh--photo { position: relative; isolation: isolate; padding: 5rem 0 4.5rem; }
+    .eh--photo .eh__bg { position: absolute; inset: 0; z-index: -1; margin: 0; }
+    .eh--photo .eh__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(251 247 242 / .92) 0, rgb(251 247 242 / .78) 34%, rgb(251 247 242 / 0) 52%); }
+    .eh__bg :global(picture) { display: block; height: 100%; }
+    .eh__bg :global(img) { height: 100%; object-fit: cover; object-position: 100% 60%; }
+    .eh--photo .wrap > * { max-width: 30rem; }
+    .eh--photo h1 { font-size: 3rem; }
+    .eh--photo .eh__lead { color: var(--ink); }
+  }
 </style>
