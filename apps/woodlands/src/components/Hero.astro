@@ -1,7 +1,10 @@
 ---
 /**
- * Woodlands hero: copy on the left, a "what to send us" card on the right on
- * wide screens. Phone buttons appear only when the phoneCalls flag is on.
+ * Woodlands hero. Without a photo: copy on the left, a "what to send us" card
+ * on the right on wide screens. With a photo: on wide screens the photo fills
+ * the hero and the copy and card sit over its open left side; on phones the
+ * photo is a band above the copy. Phone buttons appear only when the
+ * phoneCalls flag is on.
  */
 import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
 import SitePhoto from "@carpet/ui/SitePhoto.astro"
@@ -13,9 +16,9 @@ interface Props {
   lead: string
   /** Eyebrow line above the heading. */
   kicker?: string
-  /** Show the side card listing what to include in a quote request. */
+  /** Show the card listing what to include in a quote request. */
   card?: boolean
-  /** Hero photo, shown above the card in the right column. */
+  /** Full-bleed hero photo. It needs open space on its left for the copy. */
   photo?: PhotoSlot
 }
 const { site, heading, lead, kicker, card = false, photo } = Astro.props
@@ -24,8 +27,9 @@ const hasCard = card && site.flags.quoteForm
 const hasPhoto = showPhoto(site, photo)
 ---
 
-<section class="wh">
-  <div class={hasCard || hasPhoto ? "wrap wh__in wh__in--card" : "wrap wh__in"}>
+<section class:list={["wh", { "wh--photo": hasPhoto }]}>
+  {hasPhoto && <div class="wh__bg"><SitePhoto site={site} photo={photo} priority sizes="100vw" /></div>}
+  <div class:list={["wrap wh__in", { "wh__in--card": hasCard && !hasPhoto }]}>
     <div>
       {kicker && <p class="wh__kicker">{kicker}</p>}
       <h1>{heading}</h1>
@@ -35,22 +39,17 @@ const hasPhoto = showPhoto(site, photo)
         {phone && <a class="btn btn--ghost" href={`tel:${phone}`}>Call {formatPhone(phone)}</a>}
       </div>
     </div>
-    {(hasCard || hasPhoto) && (
-      <div class:list={["wh__side", { "wh__side--photo": hasPhoto }]}>
-        {hasPhoto && <SitePhoto site={site} photo={photo} priority sizes="(min-width: 52rem) 26rem, 100vw" />}
-        {hasCard && (
-          <aside class="wh__card" aria-label="What to include in your quote request">
-            <p class="wh__card-h">For an exact price, tell us</p>
-            <ol>
-              <li>How many rooms, and whether the upstairs is carpeted</li>
-              <li>How many staircases</li>
-              <li>Any pet spots or stains to treat</li>
-              <li>When you'd like it done</li>
-            </ol>
-            <p class="wh__note">You'll get a price by text, call or email. Nothing is booked until you say yes.</p>
-          </aside>
-        )}
-      </div>
+    {hasCard && (
+      <aside class="wh__card" aria-label="What to include in your quote request">
+        <p class="wh__card-h">For an exact price, tell us</p>
+        <ol>
+          <li>How many rooms, and whether the upstairs is carpeted</li>
+          <li>How many staircases</li>
+          <li>Any pet spots or stains to treat</li>
+          <li>When you'd like it done</li>
+        </ol>
+        <p class="wh__note">You'll get a price by text, call or email. Nothing is booked until you say yes.</p>
+      </aside>
     )}
   </div>
 </section>
@@ -65,12 +64,26 @@ const hasPhoto = showPhoto(site, photo)
   .wh__card-h { font-weight: 700; margin-bottom: .5rem; }
   .wh__card ol { margin: 0 0 1rem; padding-left: 1.25rem; }
   .wh__card li { padding: .2rem 0; }
-  .wh__side { display: grid; }
-  /* With a photo, the card overlaps the photo's lower edge. */
-  .wh__side--photo .wh__card { margin: -2.5rem 1rem 0; position: relative; box-shadow: 0 8px 24px rgb(28 74 41 / 12%); }
   .wh__note { color: var(--ink-soft); font-size: .95rem; margin: 0; }
   @media (min-width: 52rem) {
     .wh { padding: 4.5rem 0; }
     .wh__in--card { grid-template-columns: 1.4fr 1fr; }
+  }
+
+  /* Phones: the photo is a band above the copy. */
+  .wh--photo { padding-top: 0; }
+  .wh__bg { margin-bottom: 2rem; }
+  .wh__bg :global(img) { display: block; width: 100%; height: auto; border-radius: 0; }
+  /* Wider screens: the photo fills the hero; copy and card sit over the empty wall and carpet on its left. */
+  @media (min-width: 64rem) {
+    .wh--photo { position: relative; isolation: isolate; padding: 4.5rem 0; }
+    .wh--photo .wh__bg { position: absolute; inset: 0; z-index: -1; margin: 0; }
+    .wh--photo .wh__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(250 248 242 / .9) 0, rgb(250 248 242 / .72) 36%, rgb(250 248 242 / 0) 58%); }
+    .wh__bg :global(picture) { display: block; height: 100%; }
+    .wh__bg :global(img) { height: 100%; object-fit: cover; object-position: 100% 70%; }
+    .wh--photo .wh__in { justify-items: start; }
+    .wh--photo .wh__in > * { max-width: 31rem; }
+    .wh--photo .wh__lead { color: var(--ink); }
+    .wh--photo .wh__card { background: rgb(255 255 255 / .94); box-shadow: 0 8px 24px rgb(28 74 41 / 12%); }
   }
 </style>
