@@ -4,7 +4,7 @@
  * header, footer and the mobile click-to-call bar. Ships zero JavaScript
  * unless a page includes the quote form.
  */
-import { metaTitle, type SiteConfig } from "@carpet/seo"
+import { buildPageMarkdown, metaTitle, type SiteConfig } from "@carpet/seo"
 import "../styles/base.css"
 import Header from "./Header.astro"
 import Footer from "./Footer.astro"
@@ -25,6 +25,9 @@ interface Props {
 const { site, title, description, path, jsonld, noindex = false } = Astro.props
 const fullTitle = metaTitle(title, site.name)
 const canonical = `${site.url}${path === "/" ? "/" : path}`
+// Pages with a Markdown copy at <path>.md (see [...page].md.ts) advertise it.
+const mdKey = path === "/" ? "index" : path.slice(1)
+const markdown = mdKey in buildPageMarkdown(site) ? `/${mdKey}.md` : undefined
 const themeCss = `:root{--accent:${site.theme.accent};--accent-dark:${site.theme.accentDark}}`
 ---
 
@@ -41,6 +44,7 @@ const themeCss = `:root{--accent:${site.theme.accent};--accent-dark:${site.theme
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />

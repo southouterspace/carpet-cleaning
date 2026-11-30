@@ -1,3 +1,4 @@
+import { allFaqs } from "./faqs"
 import { answerOf, visibleFacts, visibleSections } from "./sections"
 import type { Section, SiteConfig } from "./types"
 
@@ -67,6 +68,25 @@ const shortAnswer = (site: SiteConfig, item: { answer?: string; pricedAnswer?: s
   return a ? [`**Short answer:** ${a}`, ""] : []
 }
 
+type PageItem = { answer?: string; pricedAnswer?: string; sections?: Section[]; faqs?: { q: string; a: string }[] }
+
+/** One service, area or guide as Markdown, starting at `level` ("#" for its own page, "##" inside llms-full.txt). */
+function itemMarkdown(site: SiteConfig, level: string, title: string, url: string, body: string[], item: PageItem, reviewed?: string): string[] {
+  return [
+    `${level} ${title}`,
+    "",
+    `URL: ${url}`,
+    ...(reviewed ? [`Last reviewed: ${reviewed}`] : []),
+    "",
+    ...shortAnswer(site, item),
+    ...body.flatMap((p) => [p, ""]),
+    ...sectionText(site, item.sections),
+    ...faqText(item.faqs),
+  ]
+}
+
+const tidy = (lines: string[]) => lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n"
+
 /**
  * Builds /llms-full.txt: the whole site as one Markdown file, so an AI agent
  * can answer from the content without crawling every page.
@@ -74,24 +94,50 @@ const shortAnswer = (site: SiteConfig, item: { answer?: string; pricedAnswer?: s
 export function buildLlmsFullTxt(site: SiteConfig): string {
   const out: string[] = [buildLlmsTxt(site).trimEnd(), "", "# Services", ""]
   for (const s of site.services) {
-    out.push(`## ${s.name}`, "", `URL: ${site.url}/services/${s.slug}`, "", ...shortAnswer(site, s))
-    out.push(...s.body.flatMap((p) => [p, ""]), ...sectionText(site, s.sections), ...faqText(s.faqs))
+    out.push(...itemMarkdown(site, "##", s.name, `${site.url}/services/${s.slug}`, s.body, s))
   }
   if (site.areas?.length) {
     out.push("# Areas", "")
-    for (const a of site.areas) {
-      out.push(`## ${a.name}`, "", `URL: ${site.url}/areas/${a.slug}`, "", ...shortAnswer(site, a))
-      out.push(...a.intro.flatMap((p) => [p, ""]), ...sectionText(site, a.sections), ...faqText(a.faqs))
-    }
+    for (const a of site.areas) out.push(...itemMarkdown(site, "##", a.name, `${site.url}/areas/${a.slug}`, a.intro, a))
   }
   if (site.guides?.length) {
     out.push("# Guides", "")
     for (const g of site.guides) {
-      out.push(`## ${g.title}`, "", `URL: ${site.url}/guides/${g.slug}`, `Last reviewed: ${g.updated}`, "", ...shortAnswer(site, g))
-      out.push(...g.intro.flatMap((p) => [p, ""]), ...sectionText(site, g.sections), ...faqText(g.faqs))
+      out.push(...itemMarkdown(site, "##", g.title, `${site.url}/guides/${g.slug}`, g.intro, g, g.updated))
     }
   }
-  return out.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n"
+  return tidy(out)
+}
+
+/**
+ * A Markdown copy of every page, keyed by the page's path without an
+ * extension ("index" for the home page). Each is written to `<path>.md`, and
+ * the site Worker serves it to clients that send `Accept: text/markdown`.
+ */
+export function buildPageMarkdown(site: SiteConfig): Record<string, string> {
+  const pages: Record<string, string> = { index: buildLlmsTxt(site) }
+  for (const s of site.services) {
+    pages[`services/${s.slug}`] = tidy(itemMarkdown(site, "#", s.name, `${site.url}/services/${s.slug}`, s.body, s))
+  }
+  for (const a of site.areas ?? []) {
+    pages[`areas/${a.slug}`] = tidy(itemMarkdown(site, "#", a.name, `${site.url}/areas/${a.slug}`, a.intro, a))
+  }
+  for (const g of site.guides ?? []) {
+    pages[`guides/${g.slug}`] = tidy(itemMarkdown(site, "#", g.title, `${site.url}/guides/${g.slug}`, g.intro, g, g.updated))
+  }
+  pages.faq = tidy([
+    `# Questions and answers: ${site.name}`,
+    "",
+    `URL: ${site.url}/faq`,
+    "",
+    ...allFaqs(site).flatMap((group) => [
+      `## ${group.heading}`,
+      "",
+      ...(group.path ? [`Page: ${site.url}${group.path}`, ""] : []),
+      ...group.faqs.flatMap((f) => [`**${f.q}** ${f.a}`, ""]),
+    ]),
+  ])
+  return pages
 }
 
 /**
@@ -121,7 +167,9 @@ export const AI_CRAWLERS = [
 
 /** robots.txt that welcomes search and AI crawlers and points at the sitemap. */
 export function buildRobotsTxt(site: SiteConfig): string {
-  const rules = ["Allow: /", "Disallow: /thanks"]
+  // Content Signals (contentsignals.org): search indexing, answering from the
+  // page and model training are all welcome, so the sites can be found and cited.
+  const rules = ["Content-Signal: search=yes, ai-input=yes, ai-train=yes", "Allow: /", "Disallow: /thanks"]
   return [
     "# Search engines and AI assistants are welcome to read and cite this site.",
     ...AI_CRAWLERS.map((bot) => `User-agent: ${bot}`),

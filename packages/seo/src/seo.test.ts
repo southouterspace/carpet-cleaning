@@ -6,6 +6,7 @@ import {
   areaService,
   article,
   buildLlmsFullTxt,
+  buildPageMarkdown,
   buildLlmsTxt,
   visibleSections,
   faqPage,
@@ -153,6 +154,21 @@ describe("content pages", () => {
     expect(txt).toContain("[What it costs](https://example.com/guides/cost)")
     expect(txt).toContain("https://example.com/llms-full.txt")
   })
+
+  test("every page has a Markdown copy, and the guides match llms-full.txt", () => {
+    const pages = buildPageMarkdown(withContent)
+    expect(Object.keys(pages).sort()).toEqual(
+      ["index", "faq", ...withContent.services.map((s) => `services/${s.slug}`), ...(withContent.areas ?? []).map((a) => `areas/${a.slug}`), ...(withContent.guides ?? []).map((g) => `guides/${g.slug}`)].sort()
+    )
+    expect(pages.index).toBe(buildLlmsTxt(withContent))
+    const full = buildLlmsFullTxt(withContent)
+    for (const [path, md] of Object.entries(pages)) {
+      if (path === "index" || path === "faq") continue
+      expect(md.startsWith("# ")).toBe(true)
+      expect(full).toContain(md.replace(/^# /, "## ").trimEnd())
+    }
+    expect(pages.faq).toContain("## General questions")
+  })
 })
 
 describe("AI answer readiness", () => {
@@ -164,6 +180,8 @@ describe("AI answer readiness", () => {
     }
     expect(robots.match(/Disallow: \/thanks/g)?.length).toBe(2)
     expect(robots).not.toMatch(/Disallow: \/\s*$/m)
+    // Every group (named bots and *) states the same content-use preferences.
+    expect(robots.match(/^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/gm)?.length).toBe(2)
   })
 
   test("the priced answer replaces the plain one only when priceRanges is on", () => {
