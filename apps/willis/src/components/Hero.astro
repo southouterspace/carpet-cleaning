@@ -2,7 +2,9 @@
 /**
  * Willis hero: navy band with a slanted bottom edge, text left-aligned, a
  * row of short notes underneath. Phone buttons show only when the
- * phoneCalls flag is on.
+ * phoneCalls flag is on. An optional `backdrop` photo is a strip at the top
+ * of the band on phones; on wide screens it fills the band and the copy sits
+ * on a navy fade over the photo's open left side.
  */
 import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
 
@@ -15,9 +17,11 @@ interface Props {
 }
 const { site, heading, lead, notes = [] } = Astro.props
 const phone = callNumber(site)
+const backdrop = Astro.slots.has("backdrop")
 ---
 
-<section class="lh">
+<section class:list={["lh", { "lh--photo": backdrop }]}>
+  {backdrop && <div class="lh__bg"><slot name="backdrop" /></div>}
   <div class="wrap">
     <h1>{heading}</h1>
     <p class="lh__lead">{lead}</p>
@@ -47,4 +51,21 @@ const phone = callNumber(site)
   .lh__notes { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); max-width: 48rem; }
   .lh__notes li { border-left: 3px solid #8fb3da; padding: .1rem 0 .1rem .75rem; color: #fff; font-weight: 550; }
   @media (min-width: 48rem) { .lh { padding: 4.5rem 0 6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5rem), 0 100%); } }
+
+  /* Phones: the photo is a strip at the top of the navy band. */
+  .lh--photo { padding-top: 0; }
+  .lh__bg { margin-bottom: 2rem; }
+  .lh__bg :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 72% 50%; border-radius: 0; }
+  /* Wide screens: the photo fills the band behind a navy fade on its open left side. */
+  @media (min-width: 64rem) {
+    .lh--photo { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(32rem, 46vw, 42rem); padding: 4rem 0 6rem; }
+    .lh--photo .lh__bg { position: absolute; inset: 0; z-index: -1; margin: 0; }
+    .lh__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(18 50 87 / .94) 0, rgb(18 50 87 / .86) 36%, rgb(18 50 87 / 0) 62%); }
+    .lh__bg :global(picture) { display: block; height: 100%; }
+    .lh__bg :global(img) { height: 100%; aspect-ratio: auto; object-position: 100% 60%; }
+    .lh--photo > .wrap { width: 100%; }
+    .lh--photo h1, .lh--photo .lh__lead, .lh--photo .lh__notes { max-width: 32rem; }
+    .lh--photo .lh__notes { grid-template-columns: 1fr; }
+  }
+</style>
 </style>
