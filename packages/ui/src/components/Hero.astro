@@ -11,9 +11,12 @@ interface Props {
 const { site, heading, lead, points = [] } = Astro.props
 const phone = callNumber(site)
 const media = Astro.slots.has("media")
+/** Full-bleed photo behind the copy. The photo needs open space on its left for the text. */
+const backdrop = Astro.slots.has("backdrop")
 ---
 
-<section class="hero">
+<section class:list={["hero", { "hero--backdrop": backdrop }]}>
+  {backdrop && <div class="hero__bg"><slot name="backdrop" /></div>}
   <div class:list={["wrap", { hero__in: media }]}>
     <div>
       <h1>{heading}</h1>
@@ -46,4 +49,20 @@ const media = Astro.slots.has("media")
   .hero__points li::before { content: "✓ "; color: var(--accent-dark); font-weight: 700; }
   .hero__in { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 52rem) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
+
+  /* Phones: the photo is a band above the copy. */
+  .hero--backdrop { padding-top: 0; background: var(--bg-soft); }
+  .hero__bg { margin-bottom: 1.75rem; }
+  .hero__bg :global(img) { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 0; }
+  /* Wider screens: the photo fills the hero and the copy sits on its open left side. */
+  @media (min-width: 64rem) {
+    .hero--backdrop { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(30rem, 46vw, 40rem); padding: 4rem 0; }
+    .hero--backdrop .hero__bg { position: absolute; inset: 0; z-index: -1; margin: 0; }
+    .hero--backdrop .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 255 255 / .92) 0, rgb(255 255 255 / .8) 38%, rgb(255 255 255 / 0) 64%); }
+    .hero__bg :global(picture) { display: block; height: 100%; }
+    .hero__bg :global(img) { height: 100%; object-position: 100% 60%; }
+    .hero--backdrop > .wrap { width: 100%; }
+    .hero--backdrop .wrap > div { max-width: 30rem; }
+    .hero--backdrop .hero__lead { color: var(--ink); }
+  }
 </style>

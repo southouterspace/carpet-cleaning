@@ -1,4 +1,5 @@
 import type { PhotoSlot } from "@carpet/ui/photo"
+import heroImage from "./assets/hero-living-room.png"
 
 /**
  * Planned photos for Conroe (bright practical close-ups in newer homes).
@@ -6,7 +7,7 @@ import type { PhotoSlot } from "@carpet/ui/photo"
  * put it in src/assets, import it at the top of this file and set `image`.
  */
 export const photos = {
-  hero: { id: "C1", label: "Wand on light carpet in a bright new build", width: 1536, height: 1024, alt: "A carpet cleaning wand working across light carpet in a bright new Conroe home." },
+  hero: { id: "C1", label: "Bright living room with clean beige carpet", width: 1672, height: 941, alt: "A bright living room with clean beige carpet, a grey sofa and a wood coffee table, with pine trees outside the windows.", image: heroImage },
   newBuilds: { id: "C2", label: "New brick-and-stone homes, young trees", width: 1536, height: 1024, alt: "New brick-and-stone homes with young trees in a Conroe subdivision." },
   established: { id: "C3", label: "1980s brick ranch under mature oaks", width: 1536, height: 1024, alt: "A 1980s brick ranch home under mature oaks near downtown Conroe." },
   lake: { id: "C4", label: "Back lawn sloping down to Lake Conroe", width: 1536, height: 1024, alt: "The back lawn of a Lake Conroe home sloping down to the water." },

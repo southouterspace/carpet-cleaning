@@ -32,7 +32,7 @@ const jsonld = pageGraph(
     points={["Free quotes", "Pet odor treatment", "Move-out cleaning"]}
   >
     {showPhoto(site, photos.hero) && (
-      <SitePhoto slot="media" site={site} photo={photos.hero} priority sizes="(min-width: 52rem) 31rem, 100vw" />
+      <SitePhoto slot="backdrop" site={site} photo={photos.hero} priority sizes="100vw" />
     )}
   </Hero>
   <Facts site={site} />
