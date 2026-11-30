@@ -1,4 +1,5 @@
 import type { PhotoSlot } from "@carpet/ui/photo"
+import heroImage from "./assets/hero-living-room.png"
 
 /**
  * Planned photos for The Woodlands (calm editorial interiors, pine-filtered
@@ -7,7 +8,7 @@ import type { PhotoSlot } from "@carpet/ui/photo"
  * import it at the top of this file and set `image`.
  */
 export const photos = {
-  hero: { id: "W1", label: "Upstairs landing and carpeted stairs, pines in the window", width: 1536, height: 1024, alt: "Freshly cleaned carpet on an upstairs landing and staircase in a two-story Woodlands home." },
+  hero: { id: "W1", label: "Sunlit living room with clean carpet, pines in the window", width: 1672, height: 941, alt: "A sunlit living room with clean beige carpet, a cream sectional and a walnut coffee table, with tall pines outside the windows.", image: heroImage },
   steps: { id: "W2", label: "Socks on freshly groomed carpet", width: 1024, height: 1024, alt: "Feet in wool socks walking across a freshly cleaned carpet." },
   villages: { id: "W3", label: "Pine-lined street of two-story brick homes", width: 2560, height: 1088, alt: "A pine-lined residential street of two-story brick homes in The Woodlands, Texas." },
   faq: { id: "W4", label: "Spring pine pollen on the back patio", width: 1536, height: 1024, alt: "Yellow pine pollen on a back patio by a sliding door, where it gets tracked onto carpet." },
