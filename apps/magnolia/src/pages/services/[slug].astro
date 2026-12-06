@@ -5,6 +5,7 @@ import Updated from "@carpet/ui/Updated.astro"
 import Page from "../../components/Page.astro"
 import Hero from "../../components/Hero.astro"
 import Services from "@carpet/ui/Services.astro"
+import ServiceAreas from "@carpet/ui/ServiceAreas.astro"
 import Faq from "@carpet/ui/Faq.astro"
 import QuoteForm from "@carpet/ui/QuoteForm.astro"
 import Prose from "@carpet/ui/Prose.astro"
@@ -46,6 +47,7 @@ const jsonld = pageGraph(
   </section>
   <QuoteForm site={site} service={s.slug} />
   <Faq faqs={s.faqs ?? []} heading={`${s.name} questions`} />
+  <ServiceAreas site={site} service={s} />
   <Services site={site} heading="More services" exclude={s.slug} />
 </Page>
 
