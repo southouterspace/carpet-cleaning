@@ -1,0 +1,29 @@
+---
+import type { Service, SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  service: Service
+}
+const { site, service } = Astro.props
+const areas = site.areas ?? []
+const lower = service.name.charAt(0).toLowerCase() + service.name.slice(1)
+---
+
+{areas.length > 0 && (
+  <nav class="section" aria-labelledby="svc-areas-h">
+    <div class="wrap">
+      <h2 id="svc-areas-h">{service.name} around {site.city}</h2>
+      <ul class="svc-areas">
+        {areas.map((a) => (
+          <li><a href={`/areas/${a.slug}`}>{lower} in {a.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+)}
+
+<style>
+  .svc-areas { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+  .svc-areas a { display: inline-block; padding: .35rem 0; }
+</style>

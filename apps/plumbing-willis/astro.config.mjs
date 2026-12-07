@@ -13,7 +13,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/thanks"),
+      filter: (page) => !page.includes("/thanks") && !page.includes("/privacy"),
       // Tells crawlers when the copy last changed; guides carry their own date.
       serialize(item) {
         const guide = site.guides?.find((g) => item.url.endsWith(`/guides/${g.slug}`))
