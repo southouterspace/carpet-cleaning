@@ -1,0 +1,24 @@
+---
+/** Willis redesign: how a quote works, as three numbered steps. */
+---
+
+<section class="section st" aria-labelledby="st-h">
+  <div class="wrap">
+    <p class="lab">How it works</p>
+    <h2 id="st-h">Price first, then you decide</h2>
+    <ol class="st__list">
+      <li><h3>Send the details</h3><p>Rooms, stairs, pets, rugs and couches, and photos if you have them.</p></li>
+      <li><h3>Get the full price</h3><p>A local cleaner gets back to you the way you asked to be contacted.</p></li>
+      <li><h3>Book if it fits</h3><p>Nothing is booked and nobody comes out until you say yes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .st__list { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 1rem; counter-reset: st; }
+  .st__list li { counter-increment: st; background: #fff; border-top: 6px solid var(--accent); padding: 1.5rem; }
+  .st__list li::before { content: counter(st); display: block; font: 700 3.5rem/1 var(--display); color: var(--accent); }
+  .st__list h3 { margin: .6rem 0 .3rem; }
+  .st__list p { margin: 0; color: var(--ink-soft); }
+  @media (min-width: 46rem) { .st__list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+</style>

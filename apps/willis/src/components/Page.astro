@@ -1,10 +1,20 @@
 ---
-/** Shared Layout plus this site's own look (site.css). Every page uses this. */
+/**
+ * Shared Layout plus this site's own look (site.css). With the redesign flag
+ * on, the "Two sides" look (redesign.css) is inlined after the base styles.
+ */
 import Layout from "@carpet/ui/Layout.astro"
 import "../styles/site.css"
+import redesignCss from "../styles/redesign.css?raw"
 
 type Props = Parameters<typeof Layout>[0]
 const props = Astro.props
+const css = props.site.flags.redesign
+  ? redesignCss.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};:,>])\s*/g, "$1").trim()
+  : ""
 ---
 
-<Layout {...props}><slot /></Layout>
+<Layout {...props}>
+  {css && <style slot="head" is:inline set:html={css}></style>}
+  <slot />
+</Layout>

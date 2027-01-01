@@ -1,0 +1,34 @@
+/*
+ * Willis "Two sides" look (redesign flag): Willis HS purple, black and white
+ * with a road-sign yellow used only as a fill. Slab headings from the system
+ * (Rockwell on Mac and Windows), square corners, section labels, a purple
+ * name badge and a near-black footer. No web fonts.
+ */
+html:root {
+  --accent: #4f2683;
+  --accent-dark: #2e1650;
+  --ink: #0f1c2a;
+  --ink-soft: #4d5865;
+  --bg-soft: #f3f1f6;
+  --line: #d8d3e0;
+  --radius: 0;
+  --max: 76rem;
+  --display: Rockwell, "Rockwell Nova", "Roboto Slab", "Zilla Slab", "DejaVu Serif", Georgia, serif;
+}
+html:root h1, html:root h2, html:root h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0; }
+html:root h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.08; }
+html:root h3 { font-size: 1.3rem; }
+html:root .section { padding: 4rem 0; }
+html:root .lab { margin: 0 0 .5rem; font-size: .8rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+html:root .hdr__brand { font-family: var(--display); font-size: 1.25rem; font-weight: 700; display: inline-flex; align-items: center; gap: .5rem; }
+html:root .hdr__brand::before { content: ""; width: .9rem; height: 1.6rem; background: var(--accent); box-shadow: .3rem 0 0 #f2c230; margin-right: .3rem; }
+html:root #services .grid { display: block; border-top: 2px solid var(--ink); }
+html:root #services .card { border: 0; border-bottom: 1px solid var(--line); padding: 1.25rem 0; background: none; }
+html:root #services .card h3 { margin-bottom: .3rem; }
+html:root #services .card p { margin: 0; }
+@media (min-width: 46rem) { html:root #services .card { display: grid; grid-template-columns: 18rem 1fr; gap: 2rem; align-items: baseline; } }
+html:root #services .card h3::before { content: none; }
+html:root .ftr { background: #17111f; color: #e6def1; border: 0; }
+html:root .ftr a, html:root .ftr .ftr__name, html:root .ftr .ftr__head { color: #fff; }
+html:root .ftr .muted { color: #c9bfd8; }
+html:root .faq { border-radius: 0; }
