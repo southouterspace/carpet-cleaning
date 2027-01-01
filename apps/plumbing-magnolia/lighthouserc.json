@@ -9,7 +9,10 @@
         "/guides/well-water-pressure-problems.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "settings": {
+        "disableFullPageScreenshot": true
+      }
     },
     "assert": {
       "aggregationMethod": "median-run",
@@ -33,6 +36,12 @@
           }
         ],
         "categories:seo": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:agentic-browsing": [
           "error",
           {
             "minScore": 1

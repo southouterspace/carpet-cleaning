@@ -7,8 +7,7 @@
     "build": "astro build",
     "check": "astro check && tsc --noEmit -p tsconfig.worker.json",
     "preview": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "lighthouse": "lhci autorun"
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -20,7 +19,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261112.1",
-    "@lhci/cli": "0.16.1",
     "typescript": "5",
     "wrangler": "^4.160.1"
   }

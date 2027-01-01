@@ -52,7 +52,7 @@ bun run dev          # all apps
 bun run build        # build every site
 bun run check        # astro check + tsc
 bun run test         # unit tests
-bun run lighthouse   # Lighthouse CI, fails below 100 in any category
+bun run lighthouse   # Lighthouse on every built site, fails below 100 in any category (add site names to run fewer)
 bun run uniqueness   # fails when pages copy each other (run after build)
 ```
 
@@ -71,7 +71,7 @@ These keep every page at 100 in Lighthouse and pass Core Web Vitals:
 - CSS is inlined (`build.inlineStylesheets: "always"`); no stylesheet requests.
 - No client JS except the quote form's small inline script. Turnstile loads only after the visitor touches the form.
 - No third-party tags (analytics, chat widgets, pixels) without measuring them first. Use Cloudflare Web Analytics if needed.
-- CI runs Lighthouse CI against the built site on every PR.
+- CI runs Lighthouse against every built site on every PR (3 runs per page, median run must score 100; see scripts/lighthouse.mjs).
 
 ## How we work
 

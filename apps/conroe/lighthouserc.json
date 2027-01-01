@@ -10,7 +10,10 @@
         "/guides/carpet-cleaning-prices-montgomery-county.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "settings": {
+        "disableFullPageScreenshot": true
+      }
     },
     "assert": {
       "aggregationMethod": "median-run",
@@ -34,6 +37,12 @@
           }
         ],
         "categories:seo": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:agentic-browsing": [
           "error",
           {
             "minScore": 1
