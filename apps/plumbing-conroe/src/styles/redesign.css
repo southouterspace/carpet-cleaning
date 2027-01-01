@@ -1,0 +1,31 @@
+/*
+ * Conroe plumber "Wayfinding" look (redesign flag): Grand Oaks HS royal blue
+ * and orange, like transit signage. Orange is only a fill behind dark text.
+ * Legible system sans, monospace labels, square corners, a blue header.
+ */
+html:root {
+  --accent: #1d4fae;
+  --accent-dark: #0f2c6b;
+  --ink: #0b1a26;
+  --ink-soft: #4a5a66;
+  --bg-soft: #eef4f9;
+  --line: #cfdbe6;
+  --radius: 0;
+  --max: 75rem;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+html:root body { font-size: 1.06rem; }
+html:root h2 { font-weight: 800; letter-spacing: -.01em; }
+html:root .section { padding: 4rem 0; }
+html:root .hdr { background: #0f2c6b; border: 0; }
+html:root .hdr__brand { color: #fff; display: inline-flex; align-items: center; gap: .6rem; }
+html:root .hdr__brand::before { content: ""; width: 1rem; height: 1rem; border-radius: 50%; background: #f47a2a; box-shadow: 0 0 0 5px #1d4fae; }
+html:root .hdr .hdr__nav a { color: #dbe5f7; }
+html:root .hdr .hdr__nav a:hover { color: #fff; }
+html:root .hdr .btn { background: #f47a2a; border-color: #f47a2a; color: #1a0c00; }
+html:root .hdr :focus-visible { outline-color: #f7a266; }
+html:root #services .card { border: 0; border-top: 4px solid var(--accent); background: var(--bg-soft); }
+html:root .facts .facts__list div { border-left-color: #f47a2a; }
+html:root .ftr { background: #0f2c6b; color: #dbe5f7; border: 0; }
+html:root .ftr a, html:root .ftr .ftr__name, html:root .ftr .ftr__head { color: #fff; }
+html:root .ftr .muted { color: #c3d0ea; }

@@ -5,6 +5,8 @@ import Services from "@carpet/ui/Services.astro"
 import Faq from "@carpet/ui/Faq.astro"
 import QuoteForm from "@carpet/ui/QuoteForm.astro"
 import Page from "../components/Page.astro"
+import SitePhoto from "@carpet/ui/SitePhoto.astro"
+import WayHero from "../components/redesign/WayHero.astro"
 import Hero from "../components/Hero.astro"
 import PipeAge from "../components/PipeAge.astro"
 import Areas from "../components/Areas.astro"
@@ -22,13 +24,22 @@ const jsonld = pageGraph(
 ---
 
 <Page site={site} title={title} description={description} path="/" jsonld={jsonld}>
-  <Hero
-    site={site}
-    shutoff
-    photo={photos.hero}
-    heading="Plumber in Conroe, TX"
-    lead="Leaks, water heaters, clogs, slab leaks and sewer lines, in older homes near downtown and new builds off I-45. Tell us what's going on and a local plumber gets back to you with a time and a price."
-  />
+  {site.flags.redesign ? (
+    <WayHero
+      site={site}
+      lead="Leaks, water heaters, clogs, slab leaks and sewer lines, in older homes near downtown and new builds off I-45. Pick what's happening and a local plumber gets back to you with a time and a price."
+    >
+      {photos.hero.image && <SitePhoto slot="photo" site={site} photo={photos.hero} priority sizes="(min-width: 56rem) 70vw, 100vw" />}
+    </WayHero>
+  ) : (
+    <Hero
+      site={site}
+      shutoff
+      photo={photos.hero}
+      heading="Plumber in Conroe, TX"
+      lead="Leaks, water heaters, clogs, slab leaks and sewer lines, in older homes near downtown and new builds off I-45. Tell us what's going on and a local plumber gets back to you with a time and a price."
+    />
+  )}
   <Services site={site} heading="Plumbing repairs" />
   <QuoteForm site={site} />
   <PipeAge />
