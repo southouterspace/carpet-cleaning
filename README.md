@@ -50,7 +50,7 @@ Each site's content lives in one file, `apps/<site>/src/site.config.ts`. Pages, 
 bun install
 bun run dev          # all apps
 bun run build        # build every site
-bun run check        # astro check + tsc
+bun run check        # bun check: every app, worker and package, .astro files included (about 1s)
 bun run test         # unit tests
 bun run lighthouse   # Lighthouse on every built site, fails below 100 in any category (add site names to run fewer)
 bun run uniqueness   # fails when pages copy each other (run after build)

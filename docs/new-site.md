@@ -15,8 +15,9 @@ For other trades, don't state license numbers, response times, 24/7 service, war
 7. Add the site to D1 with a new migration in `apps/leads/migrations`:
    `INSERT INTO sites (id, domain, name) VALUES ('<town>', '<domain or workers.dev hostname>', '<name>');`
    Also add that hostname to the `carpet-cleaning` Turnstile widget.
-8. `bun install`, `bun run build`, `bun run uniqueness`, `bun run lighthouse`, then deploy the site.
-9. Before launch, take the site off `DRAFT_SITES` in `scripts/uniqueness.mjs` and fix every page it reports as thin.
+8. Add `{ "path": "./apps/<town>/tsconfig.json" }` and `./apps/<town>/tsconfig.worker.json` to `references` in the root `tsconfig.json` (`bun run check` fails until you do).
+9. `bun install`, `bun run check`, `bun run build`, `bun run uniqueness`, `bun run lighthouse`, then deploy the site.
+10. Before launch, take the site off `DRAFT_SITES` in `scripts/uniqueness.mjs` and fix every page it reports as thin.
 
 ## Who runs this site
 

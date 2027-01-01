@@ -12,11 +12,6 @@
         "FLAG_*"
       ]
     },
-    "check": {
-      "dependsOn": [
-        "^check"
-      ]
-    },
     "test": {},
     "dev": {
       "cache": false,

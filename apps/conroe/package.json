@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check": "astro check && tsc --noEmit -p tsconfig.worker.json",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
   },
@@ -17,7 +16,6 @@
     "@carpet/leads": "workspace:*"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261112.1",
     "typescript": "5",
     "wrangler": "^4.160.1"
