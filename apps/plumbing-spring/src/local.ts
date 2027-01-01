@@ -9,23 +9,6 @@ import type { AreaDetail } from "@carpet/seo"
  * Creek watersheds), February 2021 winter storm (ERCOT outage reports).
  */
 export const areaDetail: AreaDetail = {
-  "old-town-spring": {
-    sections: [
-      {
-        heading: "Old buildings with new uses",
-        paragraphs: [
-          "Old Town Spring grew up around the railroad in the early 1900s, and many of its buildings have changed hands and uses since. A cottage that's now a gift shop, or a house turned into a café, often has plumbing that was added to piece by piece, with new fixtures tied into much older drains.",
-          "For shops and restaurants, the common calls are restroom toilets that clog under heavy use, grease building up in kitchen lines, and water heaters too small for a busy weekend.",
-        ],
-        list: [
-          "Restaurants need a grease trap that's pumped on schedule",
-          "Commercial toilets should use pressure-assist or flushometer valves for heavy traffic",
-          "Keep a record of each plumbing visit for the landlord or the next owner",
-        ],
-        link: { href: "/services/drain-cleaning", text: "Drain cleaning" },
-      },
-    ],
-  },
   "champion-forest": {
     sections: [
       {
@@ -40,23 +23,6 @@ export const areaDetail: AreaDetail = {
           "A cleanout near the house makes sewer work faster and cheaper",
         ],
         link: { href: "/services/leak-repair", text: "Leak and slab leak repair" },
-      },
-    ],
-  },
-  "gleannloch-farms": {
-    sections: [
-      {
-        heading: "Second-generation water heaters",
-        paragraphs: [
-          "A house built in Gleannloch Farms around 2000 has seen two decades of hard water, and tank water heaters rarely last much past twelve years here. If yours is the original, or the label is so faded you can't read the date, plan the replacement before it leaks.",
-          "Many larger homes here have two water heaters, one for each end of the house. When one starts rumbling or leaking, it's worth asking whether to replace both at once, or to switch to a single tankless unit sized for the whole house.",
-        ],
-        list: [
-          "Rumbling or popping from the tank usually means heavy sediment",
-          "Rusty hot water points to a tank rusting from the inside",
-          "Garage installs need the burner raised off the floor, so check the stand",
-        ],
-        link: { href: "/services/water-heater-service", text: "Water heater service" },
       },
     ],
   },

@@ -33,18 +33,6 @@ export const withMoreContent = (core: Service[]): Service[] => [...core, ...more
 
 export const areas: Area[] = [
   {
-    slug: "old-town-spring",
-    name: "Old Town Spring",
-    kind: "neighborhood",
-    summary: "Plumbing for Old Town Spring's older homes and shops: aging drains, water heaters and restroom repairs.",
-    answer:
-      "Old Town Spring mixes older houses with shops and restaurants, so plumbing here ranges from cast iron drains and old water heaters in homes to restroom and grease-line problems in businesses. Pick \"Business\" on the form for a shop or restaurant.",
-    intro: [
-      "Old Town Spring is the historic center of Spring, east of I-45, with older homes on the side streets and shops and restaurants in the old town blocks.",
-    ],
-    highlight: ["drain-cleaning", "sewer-backups", "fixtures"],
-  },
-  {
     slug: "champion-forest",
     name: "Champion Forest",
     kind: "neighborhood",
@@ -55,18 +43,6 @@ export const areas: Area[] = [
       "Champion Forest is an established neighborhood in the Spring and Klein area, along Champion Forest Drive, with large lots and mature trees.",
     ],
     highlight: ["leak-repair", "sewer-backups", "water-heater-service"],
-  },
-  {
-    slug: "gleannloch-farms",
-    name: "Gleannloch Farms",
-    kind: "neighborhood",
-    summary: "Plumbing for Gleannloch Farms homes: water heaters coming due, tankless conversions, drains and fixtures.",
-    answer:
-      "Most Gleannloch Farms homes were built from the late 1990s through the 2000s, so many are on their second water heater and some are due for a third. Fixture wear and slow drains are common; old pipe materials mostly aren't.",
-    intro: [
-      "Gleannloch Farms is a master-planned community off Spring Cypress Road and the Grand Parkway, built mostly from the late 1990s on.",
-    ],
-    highlight: ["water-heater-service", "fixtures", "drain-cleaning"],
   },
   {
     slug: "klein",

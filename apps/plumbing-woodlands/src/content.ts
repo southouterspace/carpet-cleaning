@@ -47,30 +47,6 @@ export const areas: Area[] = [
     highlight: ["slab-leak-repair", "polybutylene-repiping", "drain-sewer"],
   },
   {
-    slug: "cochrans-crossing",
-    name: "Cochran's Crossing",
-    kind: "neighborhood",
-    summary: "Plumbing for Cochran's Crossing homes: polybutylene, attic water heaters and slab leaks in 1980s houses.",
-    answer:
-      "Many Cochran's Crossing homes were built in the 1980s, squarely in the polybutylene era, and many have attic water heaters. Check under sinks for gray plastic pipe and look at the water heater's pan for water or rust.",
-    intro: [
-      "Cochran's Crossing sits north of Woodlands Parkway, with homes mostly from the 1980s and early 1990s.",
-    ],
-    highlight: ["polybutylene-repiping", "water-heaters", "slab-leak-repair"],
-  },
-  {
-    slug: "alden-bridge",
-    name: "Alden Bridge",
-    kind: "neighborhood",
-    summary: "Plumbing for Alden Bridge homes from the 1990s: water heater replacements, tankless conversions and fixtures.",
-    answer:
-      "Alden Bridge homes mostly date from the 1990s, so original water heaters are long gone and many second ones are due. Tankless conversions are common here, and they often need a bigger gas line. Earlier homes in the village may still have polybutylene.",
-    intro: [
-      "Alden Bridge, on the north side of The Woodlands along Research Forest and Kuykendahl, was built out mostly in the 1990s.",
-    ],
-    highlight: ["water-heaters", "gas-lines", "water-softeners-filtration"],
-  },
-  {
     slug: "creekside-park",
     name: "Creekside Park",
     kind: "neighborhood",

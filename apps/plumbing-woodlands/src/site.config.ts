@@ -1,6 +1,7 @@
 import { resolveFlags, type SiteConfig, withAreaDetail } from "@carpet/seo"
 import { areaDetail, guideDetail, serviceDetail } from "./local"
 import { areas, guides, withMoreContent } from "./content"
+import { about } from "./about"
 
 /**
  * The Woodlands plumbing site. Everything on the site comes from this file
@@ -102,6 +103,7 @@ export const site: SiteConfig = {
       ],
     },
   ]), serviceDetail),
+  about,
   areas: withAreaDetail(areas, areaDetail, "2026-11-26"),
   guides: withAreaDetail(guides, guideDetail),
   faqs: [

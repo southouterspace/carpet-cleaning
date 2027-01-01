@@ -155,6 +155,16 @@ describe("content pages", () => {
     expect(txt).toContain("https://example.com/llms-full.txt")
   })
 
+  test("the about page is linked from llms.txt and has its own Markdown copy", () => {
+    const about = { heading: "Who runs this site", summary: "A quote-request site.", intro: ["Not a cleaner."], sections: [{ heading: "Money", paragraphs: ["Companies pay."] }] }
+    const withAbout = { ...withContent, about }
+    expect(buildLlmsTxt(withAbout)).toContain("[Who runs this site](https://example.com/about): A quote-request site.")
+    const md = buildPageMarkdown(withAbout).about!
+    expect(md.startsWith("# Who runs this site")).toBe(true)
+    expect(buildLlmsFullTxt(withAbout)).toContain(md.replace(/^# /, "## ").trimEnd())
+    expect(buildPageMarkdown(withContent).about).toBeUndefined()
+  })
+
   test("every page has a Markdown copy, and the guides match llms-full.txt", () => {
     const pages = buildPageMarkdown(withContent)
     expect(Object.keys(pages).sort()).toEqual(

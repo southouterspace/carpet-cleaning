@@ -6,24 +6,6 @@ import type { AreaDetail } from "@carpet/seo"
  * (town history, lake), sjpjgroup.com/lake-conroe-living-willis-montgomery (Bentwater).
  */
 export const areaDetail: AreaDetail = {
-  "historic-downtown-montgomery": {
-    sections: [
-      {
-        heading: "Houses from the 1850s on",
-        paragraphs: [
-          "Montgomery was incorporated in 1848, and a building boom in the 1850s left houses that still stand around the historic district, some still owned by descendants of the first families. Homes that old were built for wood floors and rugs, not wall-to-wall carpet, so rug cleaning is the most common request near the square.",
-          "Older rugs, especially hand-knotted wool, should be tested for color bleed in a corner before any wet cleaning. A rug that bleeds needs a different method, and finding out first saves the rug.",
-        ],
-        link: { href: "/services/area-rug-cleaning", text: "Area rug cleaning" },
-      },
-    ],
-    faqs: [
-      {
-        q: "Can an antique rug be cleaned at home?",
-        a: "Some can, with a gentle low-moisture method. Fragile, hand-knotted or bleeding rugs are safer cleaned off-site. A photo of the front and back helps decide.",
-      },
-    ],
-  },
   "walden-on-lake-conroe": {
     sections: [
       {
@@ -56,41 +38,6 @@ export const areaDetail: AreaDetail = {
       {
         q: "Can viscose or silk rugs be cleaned?",
         a: "Yes, but carefully. Viscose loses its shine and can brown if it gets too wet, so it's cleaned with very little water or taken off-site. Say what the label says in your request.",
-      },
-    ],
-  },
-  "april-sound": {
-    sections: [
-      {
-        heading: "Condos, townhomes and weekend rentals",
-        paragraphs: [
-          "April Sound is a gated community on Lake Conroe with a mix of houses, condos and townhomes, and a lot of owners rent their places out on weekends. A short-term rental's carpet takes more wear in a season than a full-time home's does in a year, because every guest walks in from the dock.",
-          "Owners who rent out usually book a deep clean before the summer rush and again after Labor Day, with spot work in between.",
-        ],
-        link: { href: "/guides/carpet-cleaning-cost-montgomery", text: "Carpet cleaning prices in Montgomery" },
-      },
-    ],
-    faqs: [
-      {
-        q: "Can one visit clean several April Sound units?",
-        a: "Yes. List each unit with its rooms in one request, and the price will show each one separately.",
-      },
-    ],
-  },
-  "del-lago": {
-    sections: [
-      {
-        heading: "Between check-out and check-in",
-        paragraphs: [
-          "Around the Del Lago resort, many condos are second homes or vacation rentals, and turnovers often fall on the same day. Carpet needs about 4 to 8 hours to dry, so a morning cleaning is what makes a same-day check-in work.",
-        ],
-        list: [
-          "Book the earliest slot after check-out",
-          "Leave the AC on and set a few degrees cooler",
-          "Ask for bedrooms first so they dry while the rest is done",
-          "Put furniture pads or foil under legs if guests arrive before it's fully dry",
-        ],
-        link: { href: "/services/mattress-cleaning", text: "Mattress cleaning for rentals" },
       },
     ],
   },
