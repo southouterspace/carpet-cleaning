@@ -1,0 +1,74 @@
+---
+/**
+ * Spring plumber "Storm desk" hero (redesign flag): a safety bar, then the
+ * triage question as the headline with problem options that route to each
+ * service page, beside a dark desk panel that sends people to the form.
+ */
+import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  problems: { text: string; tag: string; href: string }[]
+}
+const { site, problems } = Astro.props
+const phone = callNumber(site)
+---
+
+<section class="sd" aria-labelledby="sd-h">
+  <div class="sd__bar">
+    <div class="wrap sd__bar-in">
+      <p><b>Water running?</b> Shut off the main valve near the curb.</p>
+      <p><b>Sewage coming up?</b> Stop using water in the house.</p>
+    </div>
+  </div>
+  <div class="wrap sd__grid">
+    <div>
+      <h1 id="sd-h" class="sd__kicker">Plumber in Spring, TX</h1>
+      <p class="sd__display">What's <span>happening?</span></p>
+      <ul class="sd__opts">
+        {problems.map((p) => (
+          <li><a href={p.href}><span>{p.text}</span><small>{p.tag}</small></a></li>
+        ))}
+      </ul>
+    </div>
+    <aside class="sd__desk" aria-labelledby="sd-d">
+      <h2 id="sd-d">Send it to a Spring plumber</h2>
+      <ol>
+        <li>Say what's happening, and add a photo if you can</li>
+        <li>A local plumber gets back to you about a time and a price</li>
+        <li>Nothing is booked until you say yes</li>
+      </ol>
+      {site.flags.quoteForm && <a class="sd__btn" href="#quote">Send the details</a>}
+      {phone && <a class="sd__btn sd__btn--line" href={`tel:${phone}`}>Call {formatPhone(phone)}</a>}
+    </aside>
+  </div>
+</section>
+
+<style>
+  .sd__bar { background: #0f3d20; color: #fff; font: 400 .85rem/1.4 var(--mono); }
+  .sd__bar-in { display: flex; flex-wrap: wrap; gap: .25rem 2rem; padding-top: .6rem; padding-bottom: .6rem; }
+  .sd__bar p { margin: 0; }
+  .sd__bar b { text-transform: uppercase; letter-spacing: .04em; }
+  .sd__grid { display: grid; gap: 2rem; padding-top: 2rem; padding-bottom: 2.5rem; }
+  .sd .sd__kicker { font: 500 .85rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 .5rem; }
+  .sd__display { font-weight: 800; font-size: clamp(2.8rem, 7.5vw, 6rem); line-height: .95; letter-spacing: -.03em; margin: 0 0 1.5rem; color: var(--ink); }
+  .sd__display span { color: var(--accent); }
+  .sd__opts { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .sd__opts a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding: .8rem 1rem; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 650; background: #fff; }
+  .sd__opts a:hover { background: var(--ink); color: #fff; }
+  .sd__opts a:hover small { color: #cfd6d1; }
+  .sd__opts small { font: 400 .78rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+  .sd__desk { background: #151816; color: #fff; padding: 1.5rem; }
+  .sd__desk h2 { color: #fff; font-size: 1.5rem; margin: 0 0 1rem; }
+  .sd__desk ol { margin: 0 0 1.5rem; padding: 0; list-style: none; counter-reset: sd; }
+  .sd__desk li { counter-increment: sd; display: grid; grid-template-columns: 2.5rem 1fr; padding: .6rem 0; border-top: 1px solid #343a36; color: #dfe4e0; }
+  .sd__desk li::before { content: counter(sd, decimal-leading-zero); font: 400 .9rem var(--mono); color: #7fd19b; }
+  .sd__btn { display: flex; justify-content: center; align-items: center; min-height: 48px; padding: .8rem 1.2rem; background: #1f7a3d; color: #fff; font-weight: 700; font-size: 1.05rem; text-decoration: none; border: 2px solid #1f7a3d; }
+  .sd__btn:hover, .sd__btn:focus-visible { background: #25914a; }
+  .sd__btn--line { background: transparent; margin-top: .6rem; border-color: #fff; }
+  .sd__desk :focus-visible { outline-color: #7fd19b; }
+  @media (min-width: 40rem) { .sd__opts { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 60rem) {
+    .sd__grid { grid-template-columns: 8fr 4fr; gap: 3rem; padding-top: 3.5rem; padding-bottom: 4rem; align-items: end; }
+  }
+</style>

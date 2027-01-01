@@ -1,0 +1,27 @@
+/*
+ * Spring plumber "Storm desk" look (redesign flag): Spring HS green and
+ * black on white, tight grotesque headings, monospace labels, square
+ * corners, hard black outlines.
+ */
+html:root {
+  --accent: #1f7a3d;
+  --accent-dark: #0f3d20;
+  --ink: #151816;
+  --ink-soft: #545b56;
+  --bg-soft: #eef0f2;
+  --line: #dcdde1;
+  --radius: 0;
+  --max: 77rem;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+html:root h2 { font-weight: 800; letter-spacing: -.02em; font-size: clamp(1.8rem, 3.8vw, 2.7rem); }
+html:root .section { padding: 4.25rem 0; }
+html:root .hdr { background: #fff; border-bottom: 2px solid var(--ink); }
+html:root .hdr__brand { letter-spacing: -.01em; }
+html:root .hdr__brand::after { content: " /"; color: var(--accent); }
+html:root #services .card { background: #fff; border: 2px solid var(--ink); border-radius: 0; }
+html:root #services .grid { gap: .75rem; }
+html:root .facts .facts__list div { border-left-color: var(--ink); }
+html:root .ftr { background: #151816; color: #dfe4e0; border: 0; }
+html:root .ftr a, html:root .ftr .ftr__name, html:root .ftr .ftr__head { color: #fff; }
+html:root .ftr .muted { color: #bfc6c1; }
