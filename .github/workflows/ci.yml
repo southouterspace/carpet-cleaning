@@ -65,9 +65,9 @@ jobs:
 
   lighthouse:
     # Every site must keep 100 in every Lighthouse category. One site per shard;
-    # `ci` fails unless the shards ran every configured page. Two pages at a
-    # time: the 4-vCPU runner has 2 cores, and 4 at a time slowed pages enough
-    # to fail 75 of 273 runs (Total Blocking Time is measured CPU time).
+    # `ci` fails unless the shards ran every configured page. One page at a
+    # time: Total Blocking Time is measured CPU time, and on this 2-core runner
+    # 4 pages at a time failed 75 of 273 runs, 2 at a time failed 13 of 18 sites.
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     strategy:
@@ -89,7 +89,7 @@ jobs:
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
           bun run build --output-logs=errors-only $(printf -- '--filter=@carpet/%s ' $sites)
-      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 2 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
+      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 1 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
