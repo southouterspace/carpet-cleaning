@@ -10,7 +10,7 @@ export {
   faqPage,
   graph,
   howTos,
-  localBusiness,
+  organization,
   pageGraph,
   webPage,
   service,

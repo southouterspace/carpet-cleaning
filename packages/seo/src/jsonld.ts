@@ -10,31 +10,49 @@ type JsonLd = Record<string, unknown>
 const businessId = (site: SiteConfig) => `${site.url}/#business`
 
 /**
- * The business node. Uses the trade's LocalBusiness subtype (Plumber,
- * Electrician, HVACBusiness, or HomeAndConstructionBusiness) and only includes an address when a renter with a real location is set, so the
- * site never claims a place it doesn't have.
+ * The node for whoever the site speaks for. Until a renter signs, the site is
+ * an independent quote-request service (see each site's /about page), so it is
+ * a plain Organization: no business type, hours, prices or offer catalog that
+ * would claim it does the work. Once `site.operator` is set, it becomes the
+ * renter's business with the trade's LocalBusiness subtype (Plumber,
+ * Electrician, HVACBusiness or HomeAndConstructionBusiness), and an address
+ * only when the renter has a real location.
  */
-export function localBusiness(site: SiteConfig): JsonLd {
+export function organization(site: SiteConfig): JsonLd {
+  const areaServed = [
+    ...site.serviceArea.towns.map((name) => ({
+      "@type": "City",
+      name: `${name}, ${site.region}`,
+    })),
+    ...site.serviceArea.zips.map((postalCode) => ({
+      "@type": "PostalCodeSpecification",
+      postalCode,
+    })),
+  ]
+  if (!site.operator) {
+    return {
+      "@type": "Organization",
+      "@id": businessId(site),
+      name: site.name,
+      url: site.url,
+      telephone: phoneOf(site),
+      email: site.email,
+      description: `Independent quote-request service for ${tradeOf(site).service.toLowerCase()} in ${site.city}, ${site.region}. Requests go to independent local companies, which price and do the work.`,
+      areaServed,
+      knowsAbout: site.services.map((s) => s.name),
+    }
+  }
   const node: JsonLd = {
     "@type": tradeOf(site).schemaType,
     "@id": businessId(site),
-    name: site.operator?.legalName ?? site.name,
-    alternateName: site.operator ? site.name : undefined,
+    name: site.operator.legalName,
+    alternateName: site.name,
     url: site.url,
     telephone: phoneOf(site),
     email: site.email,
     description: site.tagline,
     openingHours: site.hours.length ? site.hours : undefined,
-    areaServed: [
-      ...site.serviceArea.towns.map((name) => ({
-        "@type": "City",
-        name: `${name}, ${site.region}`,
-      })),
-      ...site.serviceArea.zips.map((postalCode) => ({
-        "@type": "PostalCodeSpecification",
-        postalCode,
-      })),
-    ],
+    areaServed,
     knowsAbout: site.services.map((s) => s.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -45,9 +63,9 @@ export function localBusiness(site: SiteConfig): JsonLd {
       })),
     },
     priceRange: site.priceFrom ? `From $${site.priceFrom.amount}` : undefined,
-    sameAs: site.operator?.profiles,
+    sameAs: site.operator.profiles,
   }
-  const address = site.operator?.address
+  const address = site.operator.address
   if (address) {
     node.address = {
       "@type": "PostalAddress",
@@ -60,6 +78,13 @@ export function localBusiness(site: SiteConfig): JsonLd {
   }
   return node
 }
+
+/**
+ * How a Service points at the site's node: a renter provides the service; the
+ * quote-request site only arranges it (schema.org `broker`).
+ */
+const serviceLink = (site: SiteConfig) =>
+  site.operator ? { provider: { "@id": businessId(site) } } : { broker: { "@id": businessId(site) } }
 
 export function website(site: SiteConfig): JsonLd {
   return {
@@ -79,7 +104,7 @@ export function service(site: SiteConfig, s: Service): JsonLd {
     url: `${site.url}/services/${s.slug}`,
     serviceType: s.name,
     description: s.summary,
-    provider: { "@id": businessId(site) },
+    ...serviceLink(site),
     areaServed: site.serviceArea.towns.map((name) => ({
       "@type": "City",
       name: `${name}, ${site.region}`,
@@ -104,7 +129,7 @@ export function areaService(site: SiteConfig, area: Area): JsonLd {
     name: `${trade} in ${area.name}`,
     serviceType: trade,
     description: area.summary,
-    provider: { "@id": businessId(site) },
+    ...serviceLink(site),
     areaServed: place(site, area),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -235,7 +260,7 @@ export function pageGraph(
   page: Parameters<typeof webPage>[1],
   ...nodes: (JsonLd | JsonLd[] | undefined)[]
 ): string {
-  return graph(localBusiness(site), website(site), webPage(site, page), ...nodes.flat())
+  return graph(organization(site), website(site), webPage(site, page), ...nodes.flat())
 }
 
 /** Wraps nodes in one @graph, dropping empty ones and undefined fields. */
