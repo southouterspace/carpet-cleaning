@@ -9,7 +9,7 @@
         "/guides/burst-pipe-what-to-do.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "disableFullPageScreenshot": true
       }
