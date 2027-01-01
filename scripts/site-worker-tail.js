@@ -9,6 +9,7 @@
 // page's .md copy instead of the HTML. Moved pages are listed in the site's
 // public/_redirects ("/old /new 301" per line); the .md copy of a moved page
 // follows the same redirect.
+/* global PACK, BIN -- defined by the deploy above this tail */
 let FILES, MOVES;
 async function load() {
   if (FILES) return FILES;

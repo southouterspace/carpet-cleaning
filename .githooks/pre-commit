@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lint the staged files (about 0.1s). Installed by `bun install` (see package.json "prepare").
+exec bun lint --no-script --staged --max-warnings 7

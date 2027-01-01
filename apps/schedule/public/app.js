@@ -67,7 +67,7 @@ async function api(method, path, body) {
 }
 
 function save(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)) } catch {}
+  try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* storage full or blocked: keep working without saving */ }
 }
 function load(key) {
   try { return JSON.parse(localStorage.getItem(key) || "null") } catch { return null }

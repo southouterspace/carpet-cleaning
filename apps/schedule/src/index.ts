@@ -153,7 +153,9 @@ async function loadCleaner(db: D1Database, id: string): Promise<Cleaner | null> 
   let saved: unknown = {}
   try {
     saved = JSON.parse(row.settings)
-  } catch {}
+  } catch {
+    // Unreadable saved settings fall back to the defaults below.
+  }
   return { id: row.id, name: row.name, homeZip: row.home_zip, settings: resolveSettings(saved) }
 }
 
