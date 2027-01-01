@@ -9,7 +9,7 @@
         "/guides/carpet-cleaning-cost-magnolia.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "disableFullPageScreenshot": true
       }

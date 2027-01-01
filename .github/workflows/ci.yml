@@ -93,6 +93,10 @@ jobs:
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
           bun run build --output-logs=errors-only $(printf -- '--filter=@carpet/%s ' $sites)
+      - name: Machine load before Lighthouse
+        run: |
+          uptime
+          ps -eo pcpu,etimes,comm --sort=-pcpu | head -12
       - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 1 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
