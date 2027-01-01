@@ -34,7 +34,7 @@ jobs:
       - run: bun run check
 
   checks:
-    # Tests, every site build and the cross-site text check. Each step runs even
+    # Lint, tests (random order), every site build and the cross-site text check. Each step runs even
     # when an earlier one fails, so one red run shows every failure.
     runs-on: ubuntu-24.04
     steps:
@@ -49,7 +49,9 @@ jobs:
           path: apps/*/node_modules/.astro
           key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
           restore-keys: astro-assets-
-      - run: bun run test --output-logs=errors-only
+      - run: bun run lint
+      - if: ${{ !cancelled() }}
+        run: bun run test
       - id: build
         if: ${{ !cancelled() }}
         run: bun run build --output-logs=errors-only

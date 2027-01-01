@@ -1,0 +1,7 @@
+#!/bin/sh
+# Type check everything and run the tests the pushed changes can reach (about 2s).
+# CI still runs every test and Lighthouse on every site.
+set -e
+bun run check
+base=$(git merge-base HEAD origin/main 2>/dev/null || echo origin/main)
+bun test --randomize --changed="$base"

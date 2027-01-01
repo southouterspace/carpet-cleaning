@@ -4,7 +4,6 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "test": "bun test",
     "deploy": "wrangler d1 migrations apply carpet-cleaning-leads --remote && wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply carpet-cleaning-leads --remote"
   },
