@@ -8,11 +8,13 @@ import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
 
 interface Props {
   site: SiteConfig
+  /** The page's h1: a short keyword line above the display heading. */
+  kicker: string
   heading: string
   lead: string
   notes?: string[]
 }
-const { site, heading, lead, notes = [] } = Astro.props
+const { site, kicker, heading, lead, notes = [] } = Astro.props
 const phone = callNumber(site)
 ---
 
@@ -37,7 +39,7 @@ const phone = callNumber(site)
   </div>
   <div class="dp__band">
     <div class="wrap dp__grid">
-      <h1 id="dp-h">{heading}</h1>
+      <div><h1 id="dp-h" class="dp__kicker">{kicker}</h1><p class="dp__display">{heading}</p></div>
       <div>
         <p class="dp__lead">{lead}</p>
         <div class="dp__cta">
@@ -60,7 +62,8 @@ const phone = callNumber(site)
   .dp__tag b { display: block; font: 700 .95rem/1.15 var(--display); }
   .dp__tag span { display: none; color: var(--ink-soft); font-size: .85rem; }
   .dp__band { background: var(--accent); color: #fff; padding: 2rem 0 2.5rem; }
-  .dp h1 { color: #fff; margin: 0 0 1rem; font-size: clamp(2.3rem, 5.6vw, 4.6rem); line-height: 1; }
+  .dp .dp__kicker { font-family: var(--font); font-size: .85rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #ece4f7; margin: 0 0 .75rem; line-height: 1.3; }
+  .dp__display { font-family: var(--display); font-weight: 700; color: #fff; margin: 0 0 1rem; font-size: clamp(2.3rem, 5.6vw, 4.6rem); line-height: 1; }
   .dp__lead { color: #ece4f7; font-size: 1.1rem; }
   .dp__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
   .dp__btn { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1.4rem; background: #fff; color: var(--accent); border: 2px solid #fff; font-weight: 650; font-size: 1.05rem; text-decoration: none; }
@@ -80,6 +83,6 @@ const phone = callNumber(site)
     .dp__pair { height: clamp(24rem, 34vw, 32rem); }
     .dp__band { padding: 3rem 0; }
     .dp__grid { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem; align-items: start; }
-    .dp h1 { margin: 0; }
+    .dp__display { margin: 0; }
   }
 </style>

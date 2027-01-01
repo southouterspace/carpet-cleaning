@@ -1,0 +1,46 @@
+---
+/**
+ * Woodlands redesign: the service area as a numbered "contents" index of
+ * villages on forest green, then nearby towns and ZIP codes.
+ */
+import type { SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+}
+const { site } = Astro.props
+const { towns, zips, neighborhoods } = site.serviceArea
+const nearby = towns.filter((t) => t !== site.city)
+const pageFor = (name: string) => site.areas?.find((a) => a.name === name)
+---
+
+<section class="section vi" id="areas" aria-labelledby="areas-h">
+  <div class="wrap">
+    <p class="vi__kicker">Contents</p>
+    <h2 id="areas-h">Every village in The Woodlands</h2>
+    <ol class="vi__list">
+      {neighborhoods.map((n) => {
+        const a = pageFor(n)
+        return <li>{a ? <a href={`/areas/${a.slug}`}>{n}</a> : <span>{n}</span>}</li>
+      })}
+    </ol>
+    <p class="vi__more">Also serving {nearby.map((t, i) => {
+      const a = pageFor(t)
+      return <>{i > 0 && ", "}{a ? <a href={`/areas/${a.slug}`}>{t}</a> : t}</>
+    })}. ZIP codes {zips.join(", ")}.</p>
+  </div>
+</section>
+
+<style>
+  .vi { background: #173a22; color: #e3eee5; }
+  .vi h2 { color: #fff; }
+  .vi__kicker { font-size: .85rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #a9cdb1; margin: 0 0 .5rem; }
+  .vi__list { list-style: none; counter-reset: vi; padding: 0; margin: 1.75rem 0; display: grid; gap: 0 3rem; }
+  .vi__list li { counter-increment: vi; display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid #36583f; }
+  .vi__list li::before { content: counter(vi, decimal-leading-zero); font-variant-numeric: tabular-nums; color: #f0b9b0; font-size: .9rem; min-width: 1.6rem; }
+  .vi__list a, .vi__list span { flex: 1; display: block; padding: .8rem 0; font-family: var(--serif); font-size: 1.35rem; color: #fff; text-decoration: none; }
+  .vi__list a:hover { text-decoration: underline; }
+  .vi__more a { color: #fff; }
+  .vi :focus-visible { outline-color: #fff; }
+  @media (min-width: 46rem) { .vi__list { grid-template-columns: 1fr 1fr; } }
+</style>
