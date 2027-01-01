@@ -2,41 +2,150 @@ name: CI
 
 # Trunk-based: short-lived branches merge to main fast, and main deploys.
 # Unfinished work ships dark behind a flag (see docs/flags.md).
+#
+# Every job runs the whole suite on every PR commit; nothing is selected or
+# skipped by path. Jobs run side by side; `ci` is the one check to require.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
+  merge_group:
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Agent-readable logs: no colors or spinners.
+  NO_COLOR: "1"
+  FORCE_COLOR: "0"
+  TURBO_UI: "false"
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
+  typecheck:
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
-      - run: bun run check
-      - run: bun run test
-      - run: bun run build
+      - run: bun run check --output-logs=errors-only
+
+  checks:
+    # Tests, every site build and the cross-site text check. Each step runs even
+    # when an earlier one fails, so one red run shows every failure.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - name: Restore optimized images (main writes this cache, PRs only read it)
+        uses: actions/cache/restore@v4
+        with:
+          path: apps/*/node_modules/.astro
+          key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
+          restore-keys: astro-assets-
+      - run: bun run test --output-logs=errors-only
+      - id: build
+        if: ${{ !cancelled() }}
+        run: bun run build --output-logs=errors-only
       # No page may share too much text with another page, on any site.
-      - run: bun run uniqueness
-      # Every site must keep 100 in Performance, Accessibility, Best Practices and SEO.
-      - run: bun run lighthouse
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: bun run uniqueness
+      - name: Save optimized images
+        if: github.ref == 'refs/heads/main' && steps.build.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: apps/*/node_modules/.astro
+          key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
+
+  lighthouse:
+    # Every site must keep 100 in every Lighthouse category. One site per shard;
+    # `ci` fails unless the shards ran every configured page.
+    # One page at a time, on the same runner and Chrome as before sharding:
+    # Total Blocking Time is measured CPU time, so parallel pages (4 at a time
+    # failed 75 of 273 runs here; 2 at a time on ARM failed a good page) or a
+    # faster CPU would change what the check measures.
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: apps/*/node_modules/.astro
+          key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
+          restore-keys: astro-assets-
+      - name: Build this shard's sites
+        run: |
+          sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
+          bun run build --output-logs=errors-only $(printf -- '--filter=@carpet/%s ' $sites)
+      - name: Machine load before Lighthouse
+        run: |
+          uptime
+          ps -eo pcpu,etimes,comm --sort=-pcpu | head -12
+      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 1 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-${{ matrix.shard }}
+          path: |
+            lighthouse-manifest-${{ matrix.shard }}.txt
+            .lighthouseci/runs/
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  ci:
+    # The one required check: green only if every job passed and the
+    # Lighthouse shards between them ran every page listed in lighthouserc.json.
+    if: always()
+    needs: [typecheck, checks, lighthouse]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Not a re-run
+        # A check that passes only on a re-run has a bug. Push a fix instead.
+        if: github.run_attempt != 1
+        run: |
+          echo "FAIL this is attempt ${{ github.run_attempt }}; re-runs are not accepted. Push a commit that fixes the flaky or failing check."
+          exit 1
+      - name: Every job passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -e 'to_entries | map(select(.value.result != "success")) | if length == 0 then true else (map("FAIL \(.key): \(.value.result)") | join("\n") | halt_error(1)) end'
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lighthouse-*
+          merge-multiple: true
+      - name: Lighthouse shards ran every page
+        run: |
+          node scripts/lighthouse.mjs --list | sort | uniq > expected.txt
+          cat lighthouse-manifest-*.txt | sort | uniq > ran.txt
+          if ! diff -u expected.txt ran.txt; then echo "FAIL Lighthouse shards did not run exactly the configured pages (- missing, + unexpected)"; exit 1; fi
+          echo "All $(wc -l < expected.txt) pages ran."
 
   deploy:
     # Turn on by setting the repository variable DEPLOY_ENABLED=true and the
     # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
-    needs: check
-    runs-on: ubuntu-latest
+    needs: ci
+    runs-on: ubuntu-24.04
     concurrency: deploy-production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4

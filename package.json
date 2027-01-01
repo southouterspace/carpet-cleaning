@@ -12,11 +12,12 @@
     "build": "turbo run build",
     "check": "turbo run check",
     "test": "turbo run test",
-    "lighthouse": "turbo run lighthouse --concurrency=1",
+    "lighthouse": "turbo run build && node scripts/lighthouse.mjs",
     "deploy": "turbo run deploy",
     "uniqueness": "bun scripts/uniqueness.mjs"
   },
   "devDependencies": {
+    "@lhci/cli": "0.16.1",
     "turbo": "2.11.11"
   }
 }

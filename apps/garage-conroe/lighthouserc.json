@@ -9,7 +9,10 @@
         "/guides/broken-garage-door-spring.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3
+      "numberOfRuns": 5,
+      "settings": {
+        "disableFullPageScreenshot": true
+      }
     },
     "assert": {
       "aggregationMethod": "median-run",
@@ -38,6 +41,12 @@
             "minScore": 1
           }
         ],
+        "categories:agentic-browsing": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
         "cumulative-layout-shift": [
           "error",
           {
@@ -51,10 +60,6 @@
           }
         ]
       }
-    },
-    "upload": {
-      "target": "filesystem",
-      "outputDir": ".lighthouseci"
     }
   }
 }
