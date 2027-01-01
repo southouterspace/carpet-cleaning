@@ -1,7 +1,7 @@
 ---
 /**
  * Long-form copy: lead paragraphs, then headed sections (with optional
- * bullet lists). Sections whose `requires` flag is off are left out.
+ * bullet lists and tables). Sections whose `requires` flag is off are left out.
  */
 import { visibleSections, type Section, type SiteConfig } from "@carpet/seo"
 
@@ -23,6 +23,15 @@ const H = level === 2 ? "h2" : "h3"
       <H>{sec.heading}</H>
       {sec.paragraphs.map((p) => <p>{p}</p>)}
       {sec.list && sec.list.length > 0 && <ul>{sec.list.map((l) => <li>{l}</li>)}</ul>}
+      {sec.table && (
+        <div class="prose__table" role="region" aria-label={sec.table.caption} tabindex="0">
+          <table class:list={[{ wide: sec.table.columns.length > 2 }]}>
+            <caption>{sec.table.caption}</caption>
+            <thead><tr>{sec.table.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>{sec.table.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
       {sec.link && <p class="prose__more"><a href={sec.link.href}>{sec.link.text}</a></p>}
     </>
   ))}
@@ -34,4 +43,11 @@ const H = level === 2 ? "h2" : "h3"
   .prose ul { padding-left: 1.25rem; margin: 0 0 1em; }
   .prose li { margin: .25em 0; }
   .prose__more a { font-weight: 600; }
+  .prose__table { overflow-x: auto; margin: 0 0 1.25em; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  .prose table.wide { min-width: 38rem; }
+  .prose caption { text-align: left; font-weight: 600; padding-bottom: .4em; }
+  .prose :is(th, td) { text-align: left; vertical-align: top; padding: .45em .6em; border-bottom: 1px solid var(--line); }
+  .prose thead th { border-bottom-width: 2px; }
+  .prose tbody th { font-weight: 600; }
 </style>

@@ -45,7 +45,7 @@ export const site: SiteConfig = {
     { label: "Method", value: "Pre-treatment, then hot water extraction and grooming" },
     {
       label: "Advertised local prices",
-      value: "$88 to $225 for three rooms, most near $140, from 13 of 54 local cleaners' websites (Nov 2026); other companies' prices, not a quote",
+      value: "$88 to $225 for three rooms, middle price $130, from 13 of 54 local cleaners' websites (Nov 2026); other companies' prices, not a quote",
       requires: "priceRanges",
     },
     { label: "Getting a price", value: "Free online quote with rooms, stairs and spots; the price comes before any work starts" },

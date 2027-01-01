@@ -105,6 +105,25 @@ export interface Section {
   howTo?: boolean
   /** Optional link to a related page on the same site, shown after the section. */
   link?: { href: string; text: string }
+  /** Optional data table shown after the list, e.g. prices from a local survey. */
+  table?: Table
+}
+
+/** A small data table. Every row has one cell per column. */
+export interface Table {
+  caption: string
+  columns: string[]
+  rows: string[][]
+}
+
+/** Describes original data a guide publishes, as schema.org Dataset. */
+export interface GuideDataset {
+  name: string
+  description: string
+  /** ISO date the data was collected. */
+  collected: string
+  /** Where the data covers, e.g. "Montgomery County, TX". */
+  covers: string
 }
 
 /** One line of the "At a glance" block. `requires` hides it unless that flag is on. */
@@ -149,6 +168,8 @@ export interface Guide {
   intro: string[]
   sections: Section[]
   faqs?: Faq[]
+  /** Set when the guide publishes original data, such as a price survey. */
+  dataset?: GuideDataset
 }
 
 export interface Faq {

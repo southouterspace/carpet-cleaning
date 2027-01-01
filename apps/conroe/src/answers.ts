@@ -46,7 +46,7 @@ export const answers = {
       answer:
         "Carpet cleaning in Conroe is priced by the job, mostly by the number of rooms, any stairs, and how much pet or stain work is needed. Stairs, odor treatment, protector and furniture moving usually cost extra. Ask for one written total before work starts.",
       pricedAnswer:
-        "Conroe-area carpet cleaners that post prices advertise $88 to $225 for three rooms, with most around $140 and minimum charges near $150 (our November 2026 review of 54 local cleaners' websites). Your price depends on rooms, stairs and pet or stain work, so ask for one written total.",
+        "Conroe-area carpet cleaners that post prices advertise $88 to $225 for three rooms, with a middle price of $130 and minimum charges near $150 (our November 2026 review of 54 local cleaners' websites). Your price depends on rooms, stairs and pet or stain work, so ask for one written total.",
     },
     "tile-and-grout-cleaning-cost-conroe": {
       answer:
