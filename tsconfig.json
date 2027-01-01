@@ -1,0 +1,123 @@
+{
+  "//": "Type checks every project with bun run check (bun check -b). scripts/tsconfig-refs.mjs fails if an app or package is missing here.",
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/conroe/tsconfig.json"
+    },
+    {
+      "path": "./apps/conroe/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/electric-conroe/tsconfig.json"
+    },
+    {
+      "path": "./apps/electric-conroe/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/electric-spring/tsconfig.json"
+    },
+    {
+      "path": "./apps/electric-spring/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/electric-woodlands/tsconfig.json"
+    },
+    {
+      "path": "./apps/electric-woodlands/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/garage-conroe/tsconfig.json"
+    },
+    {
+      "path": "./apps/garage-conroe/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/hvac-conroe/tsconfig.json"
+    },
+    {
+      "path": "./apps/hvac-conroe/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/leads/tsconfig.json"
+    },
+    {
+      "path": "./apps/magnolia/tsconfig.json"
+    },
+    {
+      "path": "./apps/magnolia/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/montgomery/tsconfig.json"
+    },
+    {
+      "path": "./apps/montgomery/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/plumbing-conroe/tsconfig.json"
+    },
+    {
+      "path": "./apps/plumbing-conroe/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/plumbing-magnolia/tsconfig.json"
+    },
+    {
+      "path": "./apps/plumbing-magnolia/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/plumbing-montgomery/tsconfig.json"
+    },
+    {
+      "path": "./apps/plumbing-montgomery/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/plumbing-spring/tsconfig.json"
+    },
+    {
+      "path": "./apps/plumbing-spring/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/plumbing-willis/tsconfig.json"
+    },
+    {
+      "path": "./apps/plumbing-willis/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/plumbing-woodlands/tsconfig.json"
+    },
+    {
+      "path": "./apps/plumbing-woodlands/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/schedule/tsconfig.json"
+    },
+    {
+      "path": "./apps/spring/tsconfig.json"
+    },
+    {
+      "path": "./apps/spring/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/tomball/tsconfig.json"
+    },
+    {
+      "path": "./apps/tomball/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/willis/tsconfig.json"
+    },
+    {
+      "path": "./apps/willis/tsconfig.worker.json"
+    },
+    {
+      "path": "./apps/woodlands/tsconfig.json"
+    },
+    {
+      "path": "./apps/woodlands/tsconfig.worker.json"
+    },
+    {
+      "path": "./packages/seo/tsconfig.json"
+    }
+  ]
+}

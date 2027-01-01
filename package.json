@@ -2,7 +2,7 @@
   "name": "carpet-cleaning",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -10,13 +10,14 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "check": "turbo run check",
+    "check": "bun scripts/tsconfig-refs.mjs && bun check -b --runExternalCode --no-script",
     "test": "turbo run test",
     "lighthouse": "turbo run build && node scripts/lighthouse.mjs",
     "deploy": "turbo run deploy",
     "uniqueness": "bun scripts/uniqueness.mjs"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@lhci/cli": "0.16.1",
     "turbo": "2.11.11"
   }

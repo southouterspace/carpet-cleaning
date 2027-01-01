@@ -6,7 +6,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "check": "tsc -p .",
     "test": "bun test"
   },
   "devDependencies": {

@@ -29,9 +29,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
-      - run: bun run check --output-logs=errors-only
+      - run: bun run check
 
   checks:
     # Tests, every site build and the cross-site text check. Each step runs even
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - name: Restore optimized images (main writes this cache, PRs only read it)
         uses: actions/cache/restore@v4
@@ -80,7 +80,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - uses: actions/cache/restore@v4
         with:
@@ -148,7 +148,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       # Turbo deploys the lead Worker before the sites that bind to it.
       - run: bun run deploy
