@@ -5,6 +5,8 @@ import Services from "@carpet/ui/Services.astro"
 import Faq from "@carpet/ui/Faq.astro"
 import QuoteForm from "@carpet/ui/QuoteForm.astro"
 import Page from "../components/Page.astro"
+import LakeHero from "../components/redesign/LakeHero.astro"
+import TurnoverWeek from "../components/redesign/TurnoverWeek.astro"
 import Hero from "../components/Hero.astro"
 import LakeHomes from "../components/LakeHomes.astro"
 import Areas from "../components/Areas.astro"
@@ -23,20 +25,39 @@ const jsonld = pageGraph(
 ---
 
 <Page site={site} title={title} description={description} path="/" jsonld={jsonld}>
-  <Hero
-    site={site}
-    heading="Carpet cleaning in Montgomery, TX"
-    lead="For homes in town and on the west side of Lake Conroe, including weekend houses and rentals. Send a few details and get a price before anyone comes out."
-    points={["Free quotes", "Rental turnovers", "Pet odor treatment"]}
-    photo={photos.hero}
-  />
-  <QuoteForm site={site} />
-  <Facts site={site} />
-  <Services site={site} heading="Services in Montgomery">
-    <SitePhoto site={site} photo={photos.services} class="svc-grit" sizes="(min-width: 48rem) 16rem, 60vw" />
-  </Services>
-  <LakeHomes site={site} photo={photos.lake} />
-  <Areas site={site} photo={photos.areas} />
+  {site.flags.redesign ? (
+    <>
+      <LakeHero
+        site={site}
+        lead="Carpet and upholstery cleaning in town and on the west side of Lake Conroe, weekend houses and rentals included. Send the details and a price comes back before anything is booked."
+      >
+        {photos.hero.image && <SitePhoto slot="photo" site={site} photo={photos.hero} priority sizes="100vw" />}
+      </LakeHero>
+      <TurnoverWeek />
+      <Services site={site} heading="What we clean" />
+      <QuoteForm site={site} />
+      <LakeHomes site={site} photo={photos.lake} />
+      <Facts site={site} />
+      <Areas site={site} photo={photos.areas} />
+    </>
+  ) : (
+    <>
+      <Hero
+        site={site}
+        heading="Carpet cleaning in Montgomery, TX"
+        lead="For homes in town and on the west side of Lake Conroe, including weekend houses and rentals. Send a few details and get a price before anyone comes out."
+        points={["Free quotes", "Rental turnovers", "Pet odor treatment"]}
+        photo={photos.hero}
+      />
+      <QuoteForm site={site} />
+      <Facts site={site} />
+      <Services site={site} heading="Services in Montgomery">
+        <SitePhoto site={site} photo={photos.services} class="svc-grit" sizes="(min-width: 48rem) 16rem, 60vw" />
+      </Services>
+      <LakeHomes site={site} photo={photos.lake} />
+      <Areas site={site} photo={photos.areas} />
+    </>
+  )}
   <Faq faqs={site.faqs} heading="Common questions" />
 </Page>
 

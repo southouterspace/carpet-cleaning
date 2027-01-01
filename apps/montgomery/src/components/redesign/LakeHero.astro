@@ -1,0 +1,57 @@
+---
+/**
+ * Montgomery "Lake week" hero (redesign flag): a wide photo with a deep
+ * purple band across its foot holding a condensed uppercase headline. On
+ * phones the band sits under the photo.
+ */
+import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  lead: string
+}
+const { site, lead } = Astro.props
+const phone = callNumber(site)
+---
+
+<section class="lk" aria-labelledby="lk-h">
+  <div class="lk__bg"><slot name="photo" /></div>
+  <div class="lk__band">
+    <div class="wrap lk__grid">
+      <div>
+        <h1 id="lk-h" class="lk__kicker">Carpet cleaning in Montgomery, TX</h1>
+        <p class="lk__display">Lake houses, rentals and the homes in between.</p>
+      </div>
+      <div class="lk__side">
+        <p class="lk__lead">{lead}</p>
+        <div class="lk__cta">
+          {site.flags.quoteForm && <a class="lk__btn" href="#quote">Request a price</a>}
+          {phone && <a class="lk__btn lk__btn--line" href={`tel:${phone}`}>Call {formatPhone(phone)}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lk { background: #2a1847; color: #fff; }
+  .lk__bg :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 0; }
+  .lk__band { padding: 1.75rem 0 2.25rem; }
+  .lk__grid { display: grid; gap: 1.25rem; }
+  .lk .lk__kicker { font-family: var(--display); font-stretch: condensed; font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #e9c75e; margin: 0 0 .6rem; line-height: 1.3; }
+  .lk__display { font-family: var(--display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 5.4vw, 4.8rem); line-height: .92; margin: 0; color: #fff; }
+  .lk__lead { color: #efe6f7; margin: 0; }
+  .lk__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+  .lk__btn { display: inline-flex; align-items: center; min-height: 48px; padding: .8rem 1.4rem; background: #d4a72c; color: #1f2326; border: 2px solid #d4a72c; font-family: var(--display); font-stretch: condensed; font-weight: 700; font-size: 1.1rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  .lk__btn:hover, .lk__btn:focus-visible { background: #e9c75e; }
+  .lk__btn--line { background: transparent; color: #fff; }
+  .lk :focus-visible { outline-color: #e9c75e; }
+  @media (min-width: 64rem) {
+    .lk { position: relative; isolation: isolate; min-height: clamp(38rem, 50vw, 48rem); display: grid; align-items: end; }
+    .lk__bg { position: absolute; inset: 0; z-index: -1; }
+    .lk__bg :global(picture) { display: block; height: 100%; }
+    .lk__bg :global(img) { height: 100%; aspect-ratio: auto; }
+    .lk__band { background: rgb(42 24 71 / .9); padding: 2.25rem 0; }
+    .lk__grid { grid-template-columns: 8fr 4fr; gap: 2.5rem; align-items: end; }
+  }
+</style>

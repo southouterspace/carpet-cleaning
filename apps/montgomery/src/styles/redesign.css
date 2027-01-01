@@ -1,0 +1,37 @@
+/*
+ * Montgomery "Lake week" look (redesign flag): deep purple and gold on warm
+ * white, condensed uppercase headlines and a serif body, both from system
+ * fonts. Gold #d4a72c is only a fill behind dark text.
+ */
+html:root {
+  --accent: #4b2e83;
+  --accent-dark: #2a1847;
+  --ink: #1f2326;
+  --ink-soft: #5b564e;
+  --bg-soft: #efe8dc;
+  --line: #d8cdbc;
+  --radius: 0;
+  --max: 77rem;
+  --display: "Bahnschrift", "DIN Condensed", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", sans-serif;
+  --font: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+html:root body { background: #fbf8f3; font-size: 1.06rem; }
+html:root h2, html:root h3 { font-family: var(--display); font-stretch: condensed; text-transform: uppercase; letter-spacing: .01em; }
+html:root h2 { font-weight: 800; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: .95; }
+html:root h3 { font-weight: 700; font-size: 1.3rem; }
+html:root .section { padding: 4.5rem 0; }
+html:root .lab { margin: 0 0 .6rem; font-family: var(--display); font-stretch: condensed; font-weight: 700; font-size: .95rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+html:root .hdr { background: #2a1847; border: 0; }
+html:root .hdr__brand { color: #fff; font-family: var(--display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 1.25rem; }
+html:root .hdr .hdr__nav a { color: #e6dcf2; font-family: var(--display); font-stretch: condensed; text-transform: uppercase; letter-spacing: .1em; }
+html:root .hdr .hdr__nav a:hover { color: #fff; }
+html:root .hdr .btn { background: #d4a72c; border-color: #d4a72c; color: #1f2326; }
+html:root .hdr :focus-visible { outline-color: #e9c75e; }
+html:root .btn { font-family: var(--display); font-stretch: condensed; text-transform: uppercase; letter-spacing: .08em; }
+html:root #services .grid { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 3rem; border-top: 3px solid var(--ink); }
+html:root #services .card { background: none; border: 0; border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+html:root #services .card p { margin: 0; }
+html:root .ftr { background: #2a1847; color: #e6dcf2; border: 0; }
+html:root .ftr a, html:root .ftr .ftr__name, html:root .ftr .ftr__head { color: #fff; }
+html:root .ftr .muted { color: #cfc2e0; }
+@media (max-width: 30rem) { html:root .hdr__brand { font-size: 1rem; letter-spacing: .03em; } }
