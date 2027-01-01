@@ -9,7 +9,7 @@
         "/guides/ac-not-cooling-checklist.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "disableFullPageScreenshot": true
       }

@@ -9,7 +9,7 @@
         "/guides/carpet-cleaning-cost-willis.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "disableFullPageScreenshot": true
       }

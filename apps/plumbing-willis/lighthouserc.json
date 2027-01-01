@@ -9,7 +9,7 @@
         "/guides/new-home-plumbing-first-year.html",
         "/faq.html"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "disableFullPageScreenshot": true
       }

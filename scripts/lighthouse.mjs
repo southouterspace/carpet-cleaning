@@ -127,7 +127,7 @@ async function runOne(url, settings) {
   const { chromeLauncher, lighthouse } = await loadLhci()
   const flags = ["--headless=new", ...(settings.chromeFlags ?? "").split(/\s+/).filter(Boolean)]
   if (process.env.LIGHTHOUSE_NO_SANDBOX) flags.push("--no-sandbox")
-  const chrome = await chromeLauncher.launch({ chromeFlags: flags })
+  const chrome = await chromeLauncher.launch({ chromeFlags: flags, logLevel: "error" })
   try {
     const { chromeFlags: _, ...rest } = settings
     const result = await lighthouse(url, { port: chrome.port, output: "json", logLevel: "error", ...rest })
