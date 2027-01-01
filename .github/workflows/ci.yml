@@ -64,14 +64,16 @@ jobs:
           key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
 
   lighthouse:
-    # Every site must keep 100 in every Lighthouse category. Sites are split
-    # across shards; `ci` fails unless the shards ran every configured page.
+    # Every site must keep 100 in every Lighthouse category. One site per shard;
+    # `ci` fails unless the shards ran every configured page. Two pages at a
+    # time: the 4-vCPU runner has 2 cores, and 4 at a time slowed pages enough
+    # to fail 75 of 273 runs (Total Blocking Time is measured CPU time).
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -87,7 +89,7 @@ jobs:
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
           bun run build --output-logs=errors-only $(printf -- '--filter=@carpet/%s ' $sites)
-      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --manifest lighthouse-manifest-${{ matrix.shard }}.txt
+      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 2 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
