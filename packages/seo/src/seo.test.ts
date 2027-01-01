@@ -5,6 +5,7 @@ import {
   allFaqs,
   areaService,
   article,
+  dataset,
   buildLlmsFullTxt,
   buildPageMarkdown,
   buildLlmsTxt,
@@ -133,6 +134,39 @@ describe("content pages", () => {
     const a = article(withContent, withContent.guides![0]!) as any
     expect(a.publisher["@id"]).toBe("https://example.com/#business")
     expect(a.dateModified).toBe("2026-11-18")
+  })
+
+  test("a section table becomes a Markdown table in the page copy", () => {
+    const withTable: SiteConfig = {
+      ...withContent,
+      guides: [
+        {
+          ...withContent.guides![0]!,
+          sections: [
+            {
+              heading: "Prices",
+              paragraphs: [],
+              table: { caption: "Three rooms", columns: ["Company", "Price"], rows: [["A | B Co", "$129"]] },
+            },
+          ],
+        },
+      ],
+    }
+    const md = buildPageMarkdown(withTable)["guides/cost"]!
+    expect(md).toContain("**Three rooms**")
+    expect(md).toContain("| Company | Price |\n| --- | --- |\n| A \\| B Co | $129 |")
+  })
+
+  test("a guide with original data gets a Dataset node; others don't", () => {
+    const g = withContent.guides![0]!
+    expect(dataset(withContent, g)).toBeUndefined()
+    const d = dataset(withContent, {
+      ...g,
+      dataset: { name: "Survey", description: "Prices.", collected: "2026-11-12", covers: "Montgomery County, TX" },
+    }) as any
+    expect(d["@type"]).toBe("Dataset")
+    expect(d.temporalCoverage).toBe("2026-11-12")
+    expect(d.creator["@id"]).toBe("https://example.com/#business")
   })
 
   test("flagged sections stay hidden until the flag is on", () => {

@@ -136,6 +136,29 @@ export function article(site: SiteConfig, guide: Guide): JsonLd {
   }
 }
 
+/**
+ * A Dataset node for a guide that publishes original data (see Guide.dataset),
+ * so search and AI tools can cite where the numbers came from and when.
+ */
+export function dataset(site: SiteConfig, guide: Guide): JsonLd | undefined {
+  const d = guide.dataset
+  if (!d) return undefined
+  const url = `${site.url}/guides/${guide.slug}`
+  return {
+    "@type": "Dataset",
+    "@id": `${url}#dataset`,
+    name: d.name,
+    description: d.description,
+    url,
+    isAccessibleForFree: true,
+    temporalCoverage: d.collected,
+    dateModified: guide.updated,
+    spatialCoverage: { "@type": "Place", name: d.covers },
+    creator: { "@id": businessId(site) },
+    isPartOf: { "@id": `${url}#article` },
+  }
+}
+
 export function faqPage(faqs: Faq[]): JsonLd | undefined {
   if (!faqs.length) return undefined
   return {

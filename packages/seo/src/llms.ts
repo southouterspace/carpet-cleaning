@@ -1,6 +1,6 @@
 import { allFaqs } from "./faqs"
 import { answerOf, visibleFacts, visibleSections } from "./sections"
-import type { Section, SiteConfig } from "./types"
+import type { Section, SiteConfig, Table } from "./types"
 
 /**
  * Builds /llms.txt: a plain summary AI agents can read to answer
@@ -59,7 +59,20 @@ const sectionText = (site: SiteConfig, sections?: Section[]) =>
     "",
     ...sec.paragraphs.flatMap((p) => [p, ""]),
     ...(sec.list?.length ? [...sec.list.map((l) => `- ${l}`), ""] : []),
+    ...(sec.table ? tableText(sec.table) : []),
   ])
+
+const cell = (c: string) => c.replace(/\|/g, "\\|")
+
+/** A Markdown table with its caption in bold above it. */
+const tableText = (t: Table) => [
+  `**${t.caption}**`,
+  "",
+  `| ${t.columns.map(cell).join(" | ")} |`,
+  `| ${t.columns.map(() => "---").join(" | ")} |`,
+  ...t.rows.map((r) => `| ${r.map(cell).join(" | ")} |`),
+  "",
+]
 
 const faqText = (faqs?: { q: string; a: string }[]) =>
   faqs?.length ? ["### Questions", "", ...faqs.flatMap((f) => [`**${f.q}** ${f.a}`, ""])] : []

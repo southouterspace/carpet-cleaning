@@ -1,4 +1,5 @@
 import type { Area, Guide, Section, Service } from "@carpet/seo"
+import { priceReport } from "./priceReport"
 
 /**
  * Longer Conroe copy: extra service sections, extra services, area pages and
@@ -328,15 +329,16 @@ export const guides: Guide[] = [
         heading: "Typical advertised prices around Conroe",
         requires: "priceRanges",
         paragraphs: [
-          "In November 2026 we looked at the websites of 54 carpet cleaners serving Conroe, Montgomery, The Woodlands and nearby towns. Only 13 posted a carpet price. Their advertised prices for three rooms ran from $88 to $225, with most near $140, and a minimum charge of around $150 was common.",
+          "In November 2026 we looked at the websites of 54 carpet cleaners serving Conroe, Montgomery, The Woodlands and nearby towns. Only 13 posted a carpet price. Nine of them posted a three-room price, from $88 to $225, with a middle price of $130, and a $150 minimum charge was common.",
           "These are other companies' advertised prices, not a quote. Low teaser prices often exclude pre-treatment, stairs or larger rooms.",
         ],
+        link: { href: "/guides/carpet-cleaning-prices-montgomery-county", text: "See every posted price in our Montgomery County survey" },
       },
       {
         heading: "What that works out to per room",
         requires: "priceRanges",
         paragraphs: [
-          "Divided out, the advertised three-room prices above come to roughly $30 to $75 per room, with most near $47. That is simple arithmetic on other companies' posted specials, not a quote, and a minimum charge usually applies to small jobs.",
+          "Divided out, the advertised three-room prices above come to roughly $29 to $75 per room, about $43 in the middle. That is simple arithmetic on other companies' posted specials, not a quote, and a minimum charge usually applies to small jobs.",
         ],
       },
       {
@@ -392,6 +394,7 @@ export const guides: Guide[] = [
       },
     ],
   },
+  priceReport,
   {
     slug: "tile-and-grout-cleaning-cost-conroe",
     title: "What changes the price of tile and grout cleaning in Conroe",

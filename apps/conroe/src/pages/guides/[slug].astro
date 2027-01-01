@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro"
-import { answerOf, article, breadcrumbs, faqPage, howTos, metaDescription, pageGraph, updatedOf } from "@carpet/seo"
+import { answerOf, article, breadcrumbs, dataset, faqPage, howTos, metaDescription, pageGraph, updatedOf } from "@carpet/seo"
 import Updated from "@carpet/ui/Updated.astro"
 import Layout from "@carpet/ui/Layout.astro"
 import Hero from "@carpet/ui/Hero.astro"
@@ -22,6 +22,7 @@ const jsonld = pageGraph(
   { path, title: g.title, description: metaDescription(g.summary, answer), updated, answer },
   howTos(site, path, g.sections),
   article(site, g),
+  dataset(site, g),
   faqPage(g.faqs ?? []),
   breadcrumbs(site, [
     { name: "Home", path: "/" },
