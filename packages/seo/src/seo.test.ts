@@ -14,7 +14,8 @@ import {
   resolveFlags,
   flagEnvName,
   graph,
-  localBusiness,
+  organization,
+  service,
   AI_CRAWLERS,
   answerOf,
   buildRobotsTxt,
@@ -44,10 +45,10 @@ const site: SiteConfig = {
   theme: { accent: "#000", accentDark: "#000" },
 }
 
-describe("localBusiness", () => {
+describe("organization", () => {
   test("omits address until a renter with a real location is set", () => {
-    expect(localBusiness(site).address).toBeUndefined()
-    const withRenter = localBusiness({
+    expect(organization(site).address).toBeUndefined()
+    const withRenter = organization({
       ...site,
       operator: {
         legalName: "Real Cleaner LLC",
@@ -56,6 +57,18 @@ describe("localBusiness", () => {
     })
     expect(withRenter.name).toBe("Real Cleaner LLC")
     expect(withRenter.address).toMatchObject({ postalCode: "77301" })
+  })
+
+  test("without a renter the site is a plain Organization that brokers, not provides, the service", () => {
+    const org = organization(site)
+    expect(org["@type"]).toBe("Organization")
+    expect(org.hasOfferCatalog).toBeUndefined()
+    expect(org.description).toContain("quote-request service")
+    const svc = service(site, site.services[0]!)
+    expect(svc.broker).toEqual({ "@id": "https://example.com/#business" })
+    expect(svc.provider).toBeUndefined()
+    const rented = { ...site, operator: { legalName: "Real Cleaner LLC" } }
+    expect(service(rented, site.services[0]!).provider).toEqual({ "@id": "https://example.com/#business" })
   })
 })
 
@@ -74,8 +87,8 @@ test("llms.txt lists services, and the phone only when calls are on", () => {
   expect(txt).not.toContain("+19365550100")
   const calls = { ...site, flags: resolveFlags({ phoneCalls: true }) }
   expect(buildLlmsTxt(calls)).toContain("+19365550100")
-  expect(localBusiness(site).telephone).toBeUndefined()
-  expect(localBusiness(calls).telephone).toBe("+19365550100")
+  expect(organization(site).telephone).toBeUndefined()
+  expect(organization(calls).telephone).toBe("+19365550100")
 })
 
 test("formatPhone", () => {
@@ -219,7 +232,7 @@ describe("AI answer readiness", () => {
       )
     )
     const types = doc["@graph"].map((n: { "@type": string }) => n["@type"])
-    expect(types).toEqual(["HomeAndConstructionBusiness", "WebSite", "WebPage", "HowTo"])
+    expect(types).toEqual(["Organization", "WebSite", "WebPage", "HowTo"])
     const page = doc["@graph"][2]
     expect(page.dateModified).toBe("2026-11-19")
     expect(page.abstract).toBe("A")
@@ -243,11 +256,12 @@ describe("AI answer readiness", () => {
 
 describe("trades", () => {
   const plumber: SiteConfig = { ...site, trade: "plumbing", name: "Test Plumber" }
-  test("carpet sites keep the generic business type", () => {
-    expect(localBusiness(site)["@type"]).toBe("HomeAndConstructionBusiness")
+  const renter = { operator: { legalName: "Real Co LLC" } }
+  test("a rented carpet site uses the generic business type", () => {
+    expect(organization({ ...site, ...renter })["@type"]).toBe("HomeAndConstructionBusiness")
   })
   test("plumbing sites use Plumber and name plumbing in area services", () => {
-    expect(localBusiness(plumber)["@type"]).toBe("Plumber")
+    expect(organization({ ...plumber, ...renter })["@type"]).toBe("Plumber")
     const area = { slug: "a", name: "Old Town", kind: "neighborhood" as const, summary: "s", intro: [] }
     expect(areaService(plumber, area)).toMatchObject({ name: "Plumbing in Old Town", serviceType: "Plumbing" })
   })
