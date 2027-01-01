@@ -87,8 +87,9 @@ jobs:
           restore-keys: astro-assets-
       - name: Chrome
         run: |
-          which google-chrome google-chrome-stable chromium chromium-browser || true
           nproc; lscpu | grep -E 'Model name|Thread|Core'
+          bunx playwright@1.66.1 install chromium
+          echo "CHROME_PATH=$(find ~/.cache/ms-playwright -path '*chrome-linux*/chrome' -type f | head -1)" >> "$GITHUB_ENV"
       - name: Build this shard's sites
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
