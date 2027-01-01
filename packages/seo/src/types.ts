@@ -50,6 +50,13 @@ export interface SiteConfig {
   areas?: Area[]
   /** Long-form help pages at /guides/<slug>. */
   guides?: Guide[]
+  /**
+   * The "who runs this site" page at /about: who is behind the site and what
+   * happens to a quote request. Written per site, never copied between sites,
+   * and only with facts that are true today (no names, addresses or licenses
+   * the site can't back up).
+   */
+  about?: About
   /** Where the quote form posts. The shared lead Worker. */
   leadEndpoint: string
   /** Cloudflare Turnstile site key (public). Empty disables the widget in dev. */
@@ -124,6 +131,18 @@ export interface GuideDataset {
   collected: string
   /** Where the data covers, e.g. "Montgomery County, TX". */
   covers: string
+}
+
+/** The /about page. */
+export interface About {
+  /** The H1, e.g. "Who runs this site". */
+  heading: string
+  /** Meta description and llms.txt line, under 160 characters. */
+  summary: string
+  /** ISO date the page was last reviewed, when it differs from `site.updated`. */
+  updated?: string
+  intro: string[]
+  sections: Section[]
 }
 
 /** One line of the "At a glance" block. `requires` hides it unless that flag is on. */

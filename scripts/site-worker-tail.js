@@ -6,8 +6,10 @@
 // It serves the packed dist, adds the security headers from public/_headers,
 // and talks to agents: every HTML page sends Link headers to its Markdown copy,
 // llms.txt and the sitemap, and a request with Accept: text/markdown gets the
-// page's .md copy instead of the HTML.
-let FILES;
+// page's .md copy instead of the HTML. Moved pages are listed in the site's
+// public/_redirects ("/old /new 301" per line); the .md copy of a moved page
+// follows the same redirect.
+let FILES, MOVES;
 async function load() {
   if (FILES) return FILES;
   const bytes = Uint8Array.from(atob(PACK), (c) => c.charCodeAt(0));
@@ -17,8 +19,18 @@ async function load() {
 }
 const COMMON = {"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","Permissions-Policy":"camera=(), microphone=(), geolocation=()","X-Frame-Options":"DENY","Strict-Transport-Security":"max-age=31536000; includeSubDomains"};
 const TYPES = { html: "text/html; charset=utf-8", md: "text/markdown; charset=utf-8", txt: "text/plain; charset=utf-8", xml: "application/xml", svg: "image/svg+xml", avif: "image/avif", webp: "image/webp" };
+function moves(F) {
+  if (MOVES) return MOVES;
+  MOVES = new Map();
+  for (const line of (F["/_redirects"] || "").split("\n")) {
+    const [from, to, code] = line.trim().split(/\s+/);
+    if (from && to && !from.startsWith("#")) MOVES.set(from, [to, Number(code) || 301]);
+  }
+  return MOVES;
+}
 function lookup(F, p) {
   if (p === "/") return "/index.html";
+  if (p === "/_redirects") return null;
   if (F[p]) return p;
   if (F[p + ".html"]) return p + ".html";
   return null;
@@ -56,6 +68,8 @@ export default {
       return new Response(request.method === "HEAD" ? null : Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), { headers: h });
     }
     const F = await load();
+    const move = moves(F).get(url.pathname.replace(/\.md$/, ""));
+    if (move) return Response.redirect(url.origin + move[0], move[1]);
     const key = lookup(F, url.pathname);
     if (!key) return respond(F, "/404.html", 404, request.method);
     if (key.endsWith(".html")) {

@@ -54,19 +54,6 @@ export const withMoreContent = (core: Service[]): Service[] => [...core, ...more
 
 export const areas: Area[] = [
   {
-    slug: "grand-central-park",
-    name: "Grand Central Park",
-    kind: "neighborhood",
-    summary: "Electrical work for Grand Central Park homes: EV chargers, ceiling fans, outdoor lighting and generator inlets.",
-    answer:
-      "Grand Central Park's homes are new, so electrical work is mostly additions: EV chargers in the garage, fans and lighting, outdoor circuits, and generator inlets. If the house is still under the builder's warranty, check it for any failed outlet or breaker first.",
-    intro: [
-      "Grand Central Park is a master-planned community south of downtown Conroe along I-45, built out over the last decade.",
-      "New homes have modern panels with room to grow, which keeps most upgrades simple.",
-    ],
-    highlight: ["ev-charger-installation", "lighting-ceiling-fans", "generator-installation"],
-  },
-  {
     slug: "artavia",
     name: "Artavia",
     kind: "neighborhood",
@@ -89,18 +76,6 @@ export const areas: Area[] = [
       "Harper's Preserve sits along Highway 242 on the south side of Conroe, close to The Woodlands, with homes built from the 2010s on.",
     ],
     highlight: ["generator-installation", "ev-charger-installation", "electrical-repair"],
-  },
-  {
-    slug: "downtown-conroe",
-    name: "Downtown Conroe",
-    kind: "neighborhood",
-    summary: "Electrical repairs and rewiring for older homes near downtown Conroe: old panels, two-prong outlets, aluminum wiring.",
-    answer:
-      "Older homes near downtown Conroe can have 60- or 100-amp panels, two-prong outlets, and in some 1960s and early-1970s houses, aluminum branch wiring. Start with an inspection of the panel and a few outlets; it tells you whether you need repairs, a panel or rewiring.",
-    intro: [
-      "The streets around the courthouse square and the older neighborhoods north and west of downtown have homes from many decades, some rewired and some not.",
-    ],
-    highlight: ["rewiring", "panel-upgrades", "electrical-repair"],
   },
 ]
 

@@ -46,6 +46,7 @@ export function buildLlmsTxt(site: SiteConfig): string {
     "",
     "## Optional",
     "",
+    ...(site.about ? [`- [${site.about.heading}](${site.url}/about): ${site.about.summary}`] : []),
     `- [All questions and answers](${site.url}/faq): every FAQ on the site in one page`,
     `- [Full text](${site.url}/llms-full.txt): every service, area and guide page as plain text`
   )
@@ -119,6 +120,10 @@ export function buildLlmsFullTxt(site: SiteConfig): string {
       out.push(...itemMarkdown(site, "##", g.title, `${site.url}/guides/${g.slug}`, g.intro, g, g.updated))
     }
   }
+  if (site.about) {
+    out.push("# About", "")
+    out.push(...itemMarkdown(site, "##", site.about.heading, `${site.url}/about`, site.about.intro, site.about, site.about.updated))
+  }
   return tidy(out)
 }
 
@@ -137,6 +142,10 @@ export function buildPageMarkdown(site: SiteConfig): Record<string, string> {
   }
   for (const g of site.guides ?? []) {
     pages[`guides/${g.slug}`] = tidy(itemMarkdown(site, "#", g.title, `${site.url}/guides/${g.slug}`, g.intro, g, g.updated))
+  }
+  if (site.about) {
+    const a = site.about
+    pages.about = tidy(itemMarkdown(site, "#", a.heading, `${site.url}/about`, a.intro, a, a.updated))
   }
   pages.faq = tidy([
     `# Questions and answers: ${site.name}`,

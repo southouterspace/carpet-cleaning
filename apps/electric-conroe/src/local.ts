@@ -11,23 +11,6 @@ import type { AreaDetail } from "@carpet/seo"
  * in bedrooms since the 1999 National Electrical Code and in more rooms since.
  */
 export const areaDetail: AreaDetail = {
-  "grand-central-park": {
-    sections: [
-      {
-        heading: "Adding on to a new panel",
-        paragraphs: [
-          "Builders here size the panel for the house as it was sold, not for the hot tub, the shop in the garage and two electric cars that come later. Before adding a big load, an electrician runs a load calculation to see what the service can carry.",
-          "New homes also have AFCI and GFCI breakers on most circuits, and those can trip in ways older breakers never did. A breaker that trips every time a vacuum or a treadmill starts is often a sign the device and the breaker don't get along, not a wiring fault.",
-        ],
-        list: [
-          "Photograph the panel label showing the main breaker size",
-          "Count the empty breaker slots, if any",
-          "Note where the garage outlets are fed from before planning a charger",
-        ],
-        link: { href: "/guides/breaker-keeps-tripping", text: "Why a breaker keeps tripping" },
-      },
-    ],
-  },
   "artavia": {
     sections: [
       {
@@ -71,30 +54,6 @@ export const areaDetail: AreaDetail = {
       {
         q: "Can a portable generator power my AC?",
         a: "Some can run one smaller AC unit, but central AC draws a big surge when it starts. Check the generator's starting watts against the AC's label, or ask the electrician to add a soft-start kit.",
-      },
-    ],
-  },
-  "downtown-conroe": {
-    sections: [
-      {
-        heading: "Signs an older house needs attention",
-        paragraphs: [
-          "Homes near downtown span many decades, and a lot of them have been added on to over the years. The kitchen may be rewired while the back bedrooms still run on the original cloth-covered wire, so one room can tell you little about the next.",
-          "Aluminum branch wiring turns up in some houses built in the late 1960s and early 1970s. It isn't dangerous everywhere, but connections at outlets and switches can loosen and overheat. Special connectors rated for aluminum fix the weak points without a full rewire.",
-        ],
-        list: [
-          "Outlets or switch plates that feel warm",
-          "Lights that dim when the AC or microwave starts",
-          "A burning smell with no obvious source",
-          "Fuses instead of breakers, or a panel with no labels",
-        ],
-        link: { href: "/guides/is-my-electrical-panel-safe", text: "Is my electrical panel safe?" },
-      },
-    ],
-    faqs: [
-      {
-        q: "Will my insurer care about old wiring?",
-        a: "Some insurers ask about the panel brand, fuses or aluminum wiring when you buy or renew a policy. An electrician's inspection report helps answer those questions.",
       },
     ],
   },

@@ -23,16 +23,10 @@ export const answers = {
       "Mattress cleaning uses low moisture to lift sweat stains, dust and odor, so a guest bed is dry and ready the same day. In a rental, a waterproof protector between deep cleanings keeps the mattress cleaner.",
   },
   areas: {
-    "historic-downtown-montgomery":
-      "Historic downtown Montgomery, known as the birthplace of the Texas flag, has many older homes with wood floors, area rugs and carpeted bedrooms. Antique and hand-made rugs are checked for dye bleed and fiber type before cleaning, and older carpet gets a lighter touch.",
     "walden-on-lake-conroe":
       "Walden on Lake Conroe mixes full-time homes, weekend houses and condos on a peninsula east of downtown Montgomery. Weekend owners can share a door code or lockbox and have the cleaning done on a weekday while they're away.",
     bentwater:
       "Bentwater's larger lake and golf homes usually have more rooms, area rugs and upholstery, so bundling everything into one visit saves time. Fine rugs and delicate fabrics are checked first, and adding gate details to your request keeps the visit from being held up.",
-    "april-sound":
-      "April Sound condos and townhomes see heavy use in a small space, so entries and traffic paths wear fastest. If you rent your place out, a cleaning between seasons keeps guest photos and reviews in good shape.",
-    "del-lago":
-      "Del Lago condos usually have carpet in the bedrooms, tile in the living areas and furniture that sees new guests every week in season. Share the check-out and check-in times so the cleaning starts early enough for the carpet to dry.",
     woodforest:
       "Woodforest's two-story family homes have most of their carpet upstairs, in bedrooms, game rooms, landings and stairs. Homes from the earlier phases are often ready for a real deep clean of traffic lanes and pet spots, not just a refresh.",
   },

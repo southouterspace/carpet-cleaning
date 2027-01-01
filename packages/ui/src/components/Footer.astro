@@ -46,6 +46,7 @@ const phone = callNumber(site)
           <li><a href={`/guides/${g.slug}`}>{g.title}</a></li>
         ))}
         <li><a href="/faq">Questions and answers</a></li>
+        {site.about && <li><a href="/about">{site.about.heading}</a></li>}
         {site.flags.quoteForm && <li><a href="/#quote">Free quote</a></li>}
       </ul>
     </nav>

@@ -165,17 +165,6 @@ export const moreServices: Service[] = [
 
 export const areas: Area[] = [
   {
-    slug: "the-woodlands-hills",
-    name: "The Woodlands Hills",
-    kind: "neighborhood",
-    summary: "Carpet, stair and pet cleaning for new homes in The Woodlands Hills, the master-planned community in Willis, TX.",
-    intro: [
-      "The Woodlands Hills is a newer master-planned community in Willis near I-45, and most of its homes are only a few years old. New homes usually mean builder-grade carpet, carpeted stairs and a lot of dust from construction still going on nearby.",
-      "Cleaning new carpet before the traffic lanes show keeps it looking new longer. Many carpet warranties also ask for professional hot water cleaning every 12 to 24 months, so keep each receipt.",
-    ],
-    highlight: ["carpet-cleaning", "pet-stain-odor-removal", "upholstery-cleaning"],
-  },
-  {
     slug: "seven-coves",
     name: "Seven Coves",
     kind: "neighborhood",
@@ -196,17 +185,6 @@ export const areas: Area[] = [
       "Bundling rugs, tile and carpet into one visit saves a second trip. Mention any gate details in your request.",
     ],
     highlight: ["rug-cleaning", "tile-grout-cleaning", "carpet-cleaning"],
-  },
-  {
-    slug: "downtown-willis",
-    name: "Downtown Willis",
-    kind: "neighborhood",
-    summary: "Carpet, upholstery and move-out cleaning for older homes, rentals and offices around downtown Willis, TX.",
-    intro: [
-      "The older part of Willis, near the historic downtown, has many older houses, rentals and small businesses. Rentals turn over often here, so move-out cleaning is one of the most common requests.",
-      "Offices and shops can book early or late so the carpet is dry before opening.",
-    ],
-    highlight: ["move-out-carpet-cleaning", "carpet-cleaning", "upholstery-cleaning"],
   },
 ]
 
