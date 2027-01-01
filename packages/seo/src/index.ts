@@ -1,15 +1,16 @@
 import type { SiteConfig } from "./types"
 
-export type { About, Area, Fact, Faq, Guide, Section, Service, SiteConfig } from "./types"
+export type { About, Area, Fact, Faq, Guide, GuideDataset, Section, Service, SiteConfig, Table } from "./types"
 export {
   areaService,
   article,
   breadcrumbs,
+  dataset,
   place,
   faqPage,
   graph,
   howTos,
-  localBusiness,
+  organization,
   pageGraph,
   webPage,
   service,
