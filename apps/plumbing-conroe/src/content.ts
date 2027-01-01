@@ -59,19 +59,6 @@ export const withMoreContent = (core: Service[]): Service[] => [...core, ...more
 
 export const areas: Area[] = [
   {
-    slug: "downtown-conroe",
-    name: "Downtown Conroe",
-    kind: "neighborhood",
-    summary: "Plumbing for older homes around downtown Conroe: cast iron drains, galvanized lines and water heaters in tight closets.",
-    answer:
-      "Many houses near downtown Conroe are decades old, so the usual problems are cast iron drain lines that crack or scale up, galvanized supply pipe that loses pressure, and roots in older sewer lines. A camera inspection is worth it before a big repair.",
-    intro: [
-      "The blocks around the courthouse square and the older streets off Frazier, Davis and Main have some of the oldest homes in Conroe. Some still have original cast iron drains and galvanized water lines.",
-      "Those pipes tend to fail slowly: pressure that drops over years, drains that clog more often, and rust-colored water after the water's been off.",
-    ],
-    highlight: ["sewer-line-repair", "repiping", "drain-cleaning"],
-  },
-  {
     slug: "river-plantation",
     name: "River Plantation",
     kind: "neighborhood",
@@ -96,19 +83,6 @@ export const areas: Area[] = [
       "New plumbing still has problems: loose fittings that weep, drains clogged with construction grit, and water heaters set too hot or too low from the start.",
     ],
     highlight: ["fixture-repair", "drain-cleaning", "water-heater-repair"],
-  },
-  {
-    slug: "lake-conroe-west-shore",
-    name: "Lake Conroe west shore",
-    kind: "neighborhood",
-    summary: "Plumbing for lake homes on the Conroe side of Lake Conroe: weekend-house leaks, water heaters and freeze prep.",
-    answer:
-      "Lake houses that sit empty during the week can leak for days before anyone notices. Shut the water off at the main when you leave, set the water heater to vacation mode, and before a hard freeze, insulate exposed pipes and drip faucets.",
-    intro: [
-      "The Conroe ZIP codes reach the western shore of Lake Conroe, with a mix of full-time homes, weekend houses and rentals.",
-      "Lake homes have their own plumbing habits: long runs to outdoor kitchens and boat houses, hose bibs on every side, and houses that sit empty for days.",
-    ],
-    highlight: ["emergency-plumbing", "leak-detection", "water-heater-repair"],
   },
 ]
 

@@ -21,14 +21,10 @@ export const answers = {
       "A low-moisture mattress cleaning lifts sweat stains, dust and odor without soaking the mattress, so it can be slept on that night. It's an easy add-on when the bedroom carpet is being cleaned anyway.",
   },
   areas: {
-    "the-woodlands-hills":
-      "Most homes in The Woodlands Hills are only a few years old, with builder-grade carpet, carpeted stairs and dust from nearby construction. Clean before the traffic lanes show, and keep receipts: many carpet warranties ask for professional cleaning every 12 to 24 months.",
     "seven-coves":
       "Seven Coves homes on the Willis side of Lake Conroe range from older lake cottages to newer houses, and lake life brings in sand and damp towels. Weekend homes and rentals can be cleaned on a weekday or between guests.",
     "point-aquarius":
       "Older Point Aquarius homes often have carpet in the bedrooms and tile with area rugs in the main rooms, so bundling all three into one visit saves a trip. Add any gate details to your quote request.",
-    "downtown-willis":
-      "Around downtown Willis, rentals turn over often, so move-out carpet cleaning with a dated receipt is a common request. Offices and shops can book early or late so the carpet is dry before opening.",
   },
   guides: {
     "carpet-cleaning-cost-willis": {

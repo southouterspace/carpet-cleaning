@@ -18,10 +18,15 @@ For other trades, don't state license numbers, response times, 24/7 service, war
 8. `bun install`, `bun run build`, `bun run uniqueness`, `bun run lighthouse`, then deploy the site.
 9. Before launch, take the site off `DRAFT_SITES` in `scripts/uniqueness.mjs` and fix every page it reports as thin.
 
+## Who runs this site
+
+Every site has an `/about` page (`src/about.ts`, set as `about` in `site.config.ts`) that says plainly that the site is an independent quote-request service, not the company doing the work, how a request is handled, and that companies can pay to receive requests. Write it fresh for each site (the uniqueness check fails copies), keep names and addresses out until the owner agrees, and never claim a license, reviews or years in business.
+
 ## Service, area and guide pages
 
 Each site keeps its longer copy in `src/content.ts`: extra `sections` for each service, extra services, `areas` (pages at `/areas/<slug>`) and `guides` (pages at `/guides/<slug>`). `/faq` collects every FAQ on the site, and `/llms-full.txt` has all of it as plain text for AI agents. The page templates live in each app (`src/pages/areas`, `src/pages/guides`, `src/pages/faq.astro`) so each site can lay them out its own way.
 
+- Keep area pages few: two to four per site, each for a place people search by name (check Search Console's queries for the page). Don't write a page for the site's own downtown or any place whose searches are just the city-wide ones; that page competes with the home page. Google's November and December 2026 updates hit sites with one templated page per neighborhood. When a page is cut, add `/areas/<slug> / 301` to `public/_redirects` (the site Worker serves those redirects) and keep the name in `serviceArea.neighborhoods` so the home page still lists it.
 - Write area pages only for places this site should own. Don't add a page for a town that has, or will get, its own site (Montgomery on the Conroe site, Magnolia, Willis and so on), so the sites don't compete with each other.
 - An area's `name` should match its entry in `serviceArea.neighborhoods` (or `towns`) so the home page links to it.
 - Keep facts about a neighborhood general and checkable: rough age of homes, type of housing, where it is. No invented landmarks, prices or statistics.

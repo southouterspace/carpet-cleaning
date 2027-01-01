@@ -1,6 +1,6 @@
 import type { SiteConfig } from "./types"
 
-export type { Area, Fact, Faq, Guide, Section, Service, SiteConfig } from "./types"
+export type { About, Area, Fact, Faq, Guide, Section, Service, SiteConfig } from "./types"
 export {
   areaService,
   article,

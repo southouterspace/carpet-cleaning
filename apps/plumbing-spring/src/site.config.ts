@@ -1,6 +1,7 @@
 import { resolveFlags, type SiteConfig, withAreaDetail } from "@carpet/seo"
 import { areaDetail, serviceDetail } from "./local"
 import { areas, guides, withMoreContent } from "./content"
+import { about } from "./about"
 
 /**
  * Spring plumbing site. Everything on the site comes from this file and
@@ -98,6 +99,7 @@ export const site: SiteConfig = {
       ],
     },
   ]), serviceDetail),
+  about,
   areas: withAreaDetail(areas, areaDetail, "2026-11-26"),
   guides,
   faqs: [

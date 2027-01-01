@@ -256,25 +256,6 @@ export const areas: Area[] = [
     ],
   },
   {
-    slug: "artavia",
-    name: "Artavia",
-    kind: "neighborhood",
-    summary: "Carpet and upholstery cleaning for Artavia, the newer master-planned community on Conroe's east side off Highway 242.",
-    intro: [
-      "Artavia homes are new enough that most owners are on their first carpet. The rooms that usually need help first are the ones the family lives in: the game room, the kids' bedrooms and the hallway between them.",
-      "Many Artavia homes mix hard floors downstairs with carpet upstairs. That means area rugs on the first floor, which collect grit fast because there's no carpet around them to trap it, and carpet upstairs that gets most of its dirt from the stairs.",
-    ],
-    sections: [
-      {
-        heading: "Planning a cleaning",
-        paragraphs: [
-          "If the carpet is only a year or two old, a deep clean of the upstairs rooms, stairs and landing is usually all it needs. Add rugs and upholstery to the same visit and you'll only need to clear the house once.",
-        ],
-      },
-    ],
-    highlight: ["carpet-cleaning", "area-rug-cleaning", "upholstery-cleaning"],
-  },
-  {
     slug: "harpers-preserve",
     name: "Harper's Preserve",
     kind: "neighborhood",
@@ -295,42 +276,6 @@ export const areas: Area[] = [
       },
     ],
     highlight: ["carpet-cleaning", "pet-odor-removal", "tile-and-grout-cleaning"],
-  },
-  {
-    slug: "river-plantation",
-    name: "River Plantation",
-    kind: "neighborhood",
-    summary: "Carpet, pet odor and upholstery cleaning for River Plantation, the established golf-course neighborhood south of downtown.",
-    intro: [
-      "River Plantation is one of Conroe's older, established neighborhoods, set around a golf course near the West Fork of the San Jacinto River. Many homes have been lived in for decades, and the carpet in them is often older too.",
-      "Older carpet can still clean up well, but it takes a careful hand. Years of pet spots, faded traffic lanes and loose seams are common. A cleaner should look first and tell you honestly whether cleaning will get the result you want, or whether some rooms are past saving.",
-    ],
-    sections: [
-      {
-        heading: "Selling or updating an older home",
-        paragraphs: [
-          "If you're getting a home ready to sell, cleaning the carpet before listing photos is a low-cost way to make rooms look fresher. If you plan to replace it anyway, skip cleaning those rooms and spend the money on tile and grout or upholstery instead.",
-        ],
-      },
-      {
-        heading: "After a river flood scare",
-        paragraphs: [
-          "If water has come into the house, carpet that sat wet for more than a day or two usually needs to be replaced, not cleaned, along with the pad. Water damage is a job for a restoration company. Once the home is dry, a cleaning can help with rooms that only got damp.",
-        ],
-      },
-    ],
-    highlight: ["pet-odor-removal", "carpet-cleaning", "upholstery-cleaning"],
-  },
-  {
-    slug: "downtown-conroe",
-    name: "Downtown Conroe",
-    kind: "neighborhood",
-    summary: "Carpet, rug and upholstery cleaning for homes, apartments and rentals in and around historic downtown Conroe.",
-    intro: [
-      "The streets around the historic square mix older houses, newer infill homes, apartments and small rentals. Carpet ranges from decades-old to just installed, and many older homes have hardwood with area rugs on top.",
-      "Landlords and tenants near downtown often need carpet cleaned between leases, and the shorter the gap, the more scheduling matters. Tell us the move-out and move-in dates and the cleaning will be planned in between.",
-    ],
-    highlight: ["move-out-carpet-cleaning", "area-rug-cleaning", "carpet-stain-removal"],
   },
   {
     slug: "lake-conroe",

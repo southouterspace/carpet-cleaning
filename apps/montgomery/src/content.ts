@@ -153,17 +153,6 @@ export const moreServices: Service[] = [
 
 export const areas: Area[] = [
   {
-    slug: "historic-downtown-montgomery",
-    name: "Historic downtown Montgomery",
-    kind: "neighborhood",
-    summary: "Carpet, rug and upholstery cleaning for homes and businesses around historic downtown Montgomery, TX.",
-    intro: [
-      "Downtown Montgomery is one of the oldest towns in Texas, known as the birthplace of the Texas flag, and its historic district mixes older homes with small shops and restaurants. Many of the older houses have original or refinished wood floors with area rugs, plus carpet in the bedrooms.",
-      "Older homes deserve a gentle approach. Antique and hand-made rugs should be checked for dye bleed and fiber type before cleaning, and older carpet may need a lighter touch than newer synthetic carpet.",
-    ],
-    highlight: ["area-rug-cleaning", "carpet-cleaning", "upholstery-cleaning"],
-  },
-  {
     slug: "walden-on-lake-conroe",
     name: "Walden on Lake Conroe",
     kind: "neighborhood",
@@ -210,28 +199,6 @@ export const areas: Area[] = [
       },
     ],
     highlight: ["area-rug-cleaning", "upholstery-cleaning", "carpet-cleaning"],
-  },
-  {
-    slug: "april-sound",
-    name: "April Sound",
-    kind: "neighborhood",
-    summary: "Carpet, couch and tile cleaning for April Sound homes, condos and rentals on Lake Conroe.",
-    intro: [
-      "April Sound is an established lakefront community on Lake Conroe with houses, condos and townhomes, plenty of them used as weekend places or rentals. Condo carpet tends to see heavy use in a small space, so traffic paths and entry areas wear fastest.",
-      "If you rent your place out, a cleaning between seasons keeps guest photos and reviews in good shape. Owners with more than one unit can ask about a regular schedule.",
-    ],
-    highlight: ["lake-house-rental-cleaning", "tile-and-grout-cleaning", "upholstery-cleaning"],
-  },
-  {
-    slug: "del-lago",
-    name: "Del Lago",
-    kind: "neighborhood",
-    summary: "Carpet and upholstery cleaning for Del Lago condos and homes on the Lake Conroe shore near Montgomery.",
-    intro: [
-      "The Del Lago area is home to a lakeside resort and nearby condos and homes, many of them second homes or rentals. Condos here often have carpet in the bedrooms and tile in the living areas, with upholstered furniture that sees a new set of guests every week in season.",
-      "Short gaps between bookings make timing important. Tell us the check-out and check-in times, and the cleaning will be scheduled early enough for the carpet to dry.",
-    ],
-    highlight: ["lake-house-rental-cleaning", "mattress-cleaning", "upholstery-cleaning"],
   },
   {
     slug: "woodforest",

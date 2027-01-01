@@ -11,29 +11,6 @@ import type { AreaDetail } from "@carpet/seo"
  * 1995; PEX became standard in new Texas homes in the 2000s.
  */
 export const areaDetail: AreaDetail = {
-  "downtown-conroe": {
-    sections: [
-      {
-        heading: "What's under an old Conroe house",
-        paragraphs: [
-          "Plenty of homes near downtown sit on piers and beams instead of a slab, with a crawl space underneath. That's good news for repairs: a plumber can usually reach a leaking drain or supply line from below without breaking concrete or opening walls.",
-          "The catch is that crawl-space pipes are exposed to the cold. When a hard freeze is in the forecast, wrap any pipe you can see under the house and close the foundation vents if your home has them.",
-        ],
-        list: [
-          "Wet soil or a musty smell under the house can mean a slow drain leak",
-          "A sagging floor near a bathroom often points to a long-running leak",
-          "Orange or brown water after the water's been off is usually galvanized pipe",
-        ],
-        link: { href: "/services/repiping", text: "When repiping makes sense" },
-      },
-    ],
-    faqs: [
-      {
-        q: "Is a pier-and-beam house easier to repipe?",
-        a: "Usually, yes. New lines can run through the crawl space, so there's less drywall to open than in a slab home. Ask the plumber to check the crawl space access before quoting.",
-      },
-    ],
-  },
   "river-plantation": {
     sections: [
       {
@@ -72,29 +49,6 @@ export const areaDetail: AreaDetail = {
           "Clean faucet aerators if pressure drops in the first months",
         ],
         link: { href: "/services/water-heater-repair", text: "Water heater service" },
-      },
-    ],
-  },
-  "lake-conroe-west-shore": {
-    sections: [
-      {
-        heading: "Plumbing that sits idle",
-        paragraphs: [
-          "Lake Conroe filled in 1973, and the shoreline has homes from every decade since. A weekend house built in the 1980s may still have its original water heater closet and polybutylene lines, while the house next door was rebuilt last year.",
-          "Water that sits in pipes for a week can smell like rotten eggs when you get back, especially from the hot side. That's usually the water heater's anode rod reacting with the water, and a plumber can swap it for a different type.",
-        ],
-        list: [
-          "Smart leak sensors and an automatic shut-off valve suit homes left empty",
-          "Outdoor kitchens and boat houses need their own shut-offs for freezes",
-          "Run every faucet for a minute when you arrive to clear stale water",
-        ],
-        link: { href: "/guides/burst-pipe-what-to-do", text: "What to do when a pipe bursts" },
-      },
-    ],
-    faqs: [
-      {
-        q: "Should I turn the water heater off when I leave the lake house?",
-        a: "Most heaters have a vacation setting that keeps them from freezing while using little energy. Turning the water off at the main matters more, since it limits how much a leak can do.",
       },
     ],
   },

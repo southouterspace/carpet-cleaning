@@ -26,46 +26,6 @@ export const areaDetail: AreaDetail = {
       },
     ],
   },
-  "cochrans-crossing": {
-    sections: [
-      {
-        heading: "The polybutylene years",
-        paragraphs: [
-          "Cochran's Crossing was mostly built in the 1980s, right in the middle of the years when builders across Texas used polybutylene supply pipe. Not every house got it, but enough did that checking is the first step for any leak there.",
-          "Water heaters in many of these homes sit in the attic or in a closet off the garage. In the attic, the pan and drain line under the tank are all that stand between a slow leak and a stained ceiling, so it pays to look at them twice a year.",
-        ],
-        list: [
-          "Gray plastic pipe at the water heater is a likely sign of polybutylene",
-          "Copper fittings on polybutylene were a common failure point",
-          "A home inspection report from when you bought may already say",
-        ],
-        link: { href: "/services/polybutylene-repiping", text: "Polybutylene repiping" },
-      },
-    ],
-    faqs: [
-      {
-        q: "Will my home insurance cover polybutylene leaks?",
-        a: "Policies differ. Some insurers won't write a new policy on a home with polybutylene, and others cover the water damage from a sudden leak but not the pipe. Read your policy or ask your agent before a leak happens.",
-      },
-    ],
-  },
-  "alden-bridge": {
-    sections: [
-      {
-        heading: "Original equipment reaching its end",
-        paragraphs: [
-          "Most of Alden Bridge went up in the 1990s, so its homes are about thirty years old. That's past the life of any original water heater, and close to the age when supply valves under sinks and toilets start to seize or drip.",
-          "The 1990s were also when builders began moving away from polybutylene, so the newer streets in the village are more likely to have copper or CPVC. A quick look at the pipe at the water heater settles it.",
-        ],
-        list: [
-          "Replace stiff shut-off valves before you need to use them",
-          "Washing machine hoses older than five years are worth swapping",
-          "A tank water heater from the 1990s is on borrowed time",
-        ],
-        link: { href: "/services/water-heaters", text: "Water heater repair and replacement" },
-      },
-    ],
-  },
   "creekside-park": {
     sections: [
       {
