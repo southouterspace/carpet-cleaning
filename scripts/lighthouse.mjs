@@ -16,8 +16,8 @@
  * Every report is saved under .lighthouseci/runs/<site>/.
  * Exits 1 with one line per failed assertion and a local repro command.
  */
-import { availableParallelism } from "node:os"
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { availableParallelism, tmpdir } from "node:os"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { fork } from "node:child_process"
 import { createRequire } from "node:module"
 import { join } from "node:path"
@@ -155,6 +155,7 @@ async function pool(tasks, size) {
         child.send({ url, settings, out })
       })
     try {
+      if (warmUp) await run(warmUp.url, {}, join(warmUp.dir, `run-${child.pid}.json`))
       while (next < tasks.length) {
         const i = next++
         results[i] = await tasks[i](run)
@@ -183,6 +184,7 @@ if (listOnly) {
 const { FallbackServer, getAllAssertionResults } = await loadLhci()
 const started = Date.now()
 const servers = new Map()
+let warmUp
 const lhrsBySite = new Map()
 try {
   for (const site of sites) {
@@ -193,6 +195,17 @@ try {
     servers.set(site, server)
     lhrsBySite.set(site, [])
   }
+
+  // A fresh machine's first Lighthouse run is slow (cold Chrome and disk caches):
+  // on CI its median blocking time was 206ms against 0ms for later runs, which
+  // failed good pages. Each worker first loads a blank page, and that run is
+  // never scored, so every scored run measures the site, not the cold start.
+  const warmUpDir = mkdtempSync(join(tmpdir(), "lighthouse-warm-up-"))
+  writeFileSync(join(warmUpDir, "index.html"), '<!doctype html><html lang="en"><title>Warm-up</title><p>Warm-up</p></html>')
+  const warmUpServer = new FallbackServer(warmUpDir, false)
+  await warmUpServer.listen()
+  servers.set(" warm-up", warmUpServer)
+  warmUp = { dir: warmUpDir, url: `http://127.0.0.1:${warmUpServer.port}/index.html` }
 
   const tasks = plan.map(({ site, path, run: n }) => async (run) => {
     const saved = join(root, ".lighthouseci", "runs", site)
