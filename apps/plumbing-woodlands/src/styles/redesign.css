@@ -1,0 +1,29 @@
+/*
+ * Woodlands plumber "Field guide" look (redesign flag): College Park HS navy,
+ * silver and green on field-guide paper. Charter-style serif headings from
+ * the system, small-caps notes, hairline frames, square corners.
+ */
+html:root {
+  --accent: #1c2a4a;
+  --accent-dark: #121c33;
+  --green: #2a6e43;
+  --ink: #1d2116;
+  --ink-soft: #4d5348;
+  --bg: #f6f4ee;
+  --bg-soft: #eceae2;
+  --line: #d6d3c8;
+  --radius: 0;
+  --max: 74rem;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+html:root h1, html:root h2, html:root h3 { font-family: var(--serif); font-weight: 600; }
+html:root h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+html:root .section { padding: 4.25rem 0; }
+html:root .btn { border-radius: 0; }
+html:root .hdr { background: var(--bg); border-bottom: 3px double #a7adb4; }
+html:root .hdr__brand { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; }
+html:root .hdr__brand::before { content: "Field guide to "; font-style: italic; font-weight: 400; color: var(--ink-soft); }
+html:root .facts .facts__list div { border-left-color: var(--green); }
+html:root .ftr { background: #1c2a4a; color: #dde2ea; border: 0; }
+html:root .ftr a, html:root .ftr .ftr__name, html:root .ftr .ftr__head { color: #fff; }
+html:root .ftr .muted { color: #c2cad6; }
