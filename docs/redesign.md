@@ -5,7 +5,7 @@ Each live site gets its own art direction so the portfolio never reads as one te
 How a site's redesign is built:
 
 - It sits behind the `redesign` flag (docs/flags.md), turned on in that site's `site.config.ts` once it passes Lighthouse.
-- The site-wide look lives in `apps/<site>/src/styles/redesign.css`. The site's `Page.astro` inlines it into `<head>` (through Layout's `head` slot) only when the flag is on, after the base styles, so its `html:root` selectors win.
+- The site-wide look lives in `apps/<site>/src/styles/redesign.css`. Every page uses the site's `Page.astro`, which passes it to `RedesignCss` in Layout's `head` slot; that inlines it only when the flag is on, after the base styles, so its `html:root` selectors win.
 - Layout pieces that differ from the old home page live in `apps/<site>/src/components/redesign/`, and `index.astro` picks them with `site.flags.redesign`.
 - No web fonts: display faces come from system stacks (README performance rules). No paid or generated images; hero photos are the ones Justin supplied.
 - When a site's redesign has been live for a while, delete its old components and the flag check for that site.
@@ -13,3 +13,4 @@ How a site's redesign is built:
 | Site | Direction | Status |
 | --- | --- | --- |
 | Willis | "Two sides": slab headings, purple/black/white (Willis HS colors) with a road-sign yellow fill, diptych hero split by an I-45 lane stripe, numbered steps, a not-to-scale area diagram, services as a ruled list | On |
+| Conroe carpet | "Measured": condensed uppercase headings, Conroe HS black/old gold/white, 12-column hero with a tall photo and a black strip naming what the quote form asks, facts as a ruled table, numbered services on greige | On |

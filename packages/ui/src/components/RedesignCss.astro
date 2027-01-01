@@ -1,0 +1,19 @@
+---
+/**
+ * Inlines a site's redesign stylesheet (passed as raw CSS) when the site's
+ * redesign flag is on. Place it in Layout's head slot so it comes after the
+ * base styles: <RedesignCss slot="head" site={site} css={css} />.
+ */
+import type { SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  css: string
+}
+const { site, css } = Astro.props
+const min = site.flags.redesign
+  ? css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};:,>])\s*/g, "$1").trim()
+  : ""
+---
+
+{min && <style is:inline set:html={min}></style>}
