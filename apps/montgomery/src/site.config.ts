@@ -2,6 +2,7 @@ import { resolveFlags, type SiteConfig, withAnswers, withAreaDetail } from "@car
 import { answers } from "./answers"
 import { areaDetail } from "./local"
 import { areas, guides, withMoreContent } from "./content"
+import { about } from "./about"
 
 /**
  * Montgomery city site. Everything on the site comes from this file.
@@ -132,6 +133,7 @@ export const site: SiteConfig = {
       ],
     },
   ]), answers.services),
+  about,
   areas: withAnswers(withAreaDetail(areas, areaDetail, "2026-11-26"), answers.areas),
   guides: withAnswers(guides, answers.guides),
   faqs: [

@@ -28,14 +28,8 @@ export const answers = {
   areas: {
     "grand-central-park":
       "Most Grand Central Park homes still have light builder-grade carpet, which shows traffic lanes on stairs and landings within a couple of years. A first deep clean before those lanes set in, then one every 12 to 18 months, keeps it looking new. Cleaning won't void the warranty; most carpet warranties require it.",
-    artavia:
-      "Most Artavia homes have hard floors downstairs and carpet upstairs, so the stairs, game room and kids' bedrooms need cleaning first. If the carpet is only a year or two old, a deep clean of those rooms, plus any area rugs, is usually all it needs.",
     "harpers-preserve":
       "Carpet in Harper's Preserve ranges from almost new to about ten years old, depending on the building phase. Older homes usually need traffic lanes and pet spots treated, while newer ones just need a deep clean every 12 to 18 months.",
-    "river-plantation":
-      "River Plantation's older homes often have older carpet with pet spots and faded traffic lanes. It can still clean up well with a careful method, but a good cleaner will tell you first if a room is past saving. Carpet that sat wet for more than a day or two after flooding usually needs replacing, not cleaning.",
-    "downtown-conroe":
-      "Homes around downtown Conroe range from older houses with hardwood and area rugs to new infill builds, apartments and rentals. For a rental between leases, send the move-out and move-in dates and the cleaning is scheduled in the gap so the carpet is dry for the next tenant.",
     "lake-conroe":
       "Lake houses on the Conroe side of the lake pick up sand, wet feet and sunscreen, mostly near the back door and on the main-floor furniture. Many owners book a cleaning at the start and end of the season, and between guests if the house is rented.",
     "panorama-village":

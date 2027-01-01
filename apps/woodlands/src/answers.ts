@@ -23,20 +23,6 @@ export const answers = {
       "If you're selling in The Woodlands, clean the carpet before the listing photos. If you're moving out of a rental, book it after the last furniture is gone and a day before the final walk-through so the carpet is dry. An empty home is usually the quickest kind to clean.",
   },
   areas: {
-    "grogans-mill":
-      "Grogan's Mill, the first village in The Woodlands (opened 1974), has heavily wooded lots that send leaves, pine needles and pollen through every door. Many homes mix newer hard floors with older bedroom carpet, which needs a careful clean rather than an aggressive one.",
-    "panther-creek":
-      "Panther Creek has everything from patio homes and townhomes to large two-story houses near Lake Woodlands. In smaller homes the single staircase takes most of the traffic and is usually the first thing to clean. Ask whether a minimum charge applies to a small job.",
-    "cochrans-crossing":
-      "Many Cochran's Crossing homes have been through years of kids and pets, so traffic lanes, stair wear and pet spots are the usual problems. If you're deciding between cleaning and replacing older carpet, a cleaning costs a fraction of new carpet and shows how much life is left.",
-    "indian-springs":
-      "Indian Springs ranges from patio homes to some of the largest homes in The Woodlands. Larger homes often have more than one staircase and fine area rugs, so list everything in one quote request to get it all done in one visit.",
-    "alden-bridge":
-      "The typical Alden Bridge job is a whole two-story home: bedrooms, game room, landing, stairs and a well-used sectional. Pool season adds wet feet and chlorine near the back door and on the way to the upstairs bathroom, so those paths get extra attention.",
-    "sterling-ridge":
-      "Many Sterling Ridge homes, built in the late 1990s and 2000s, are on their second carpet. Newer, denser polyester and nylon carpet holds more soil in its thick pile, so a full hot water rinse matters more than a quick surface clean.",
-    "college-park":
-      "College Park, on the east side of I-45, has many rentals and first homes, so move-out and between-tenant cleanings are a large share of the work. Landlords can have a turnover scheduled whenever a lease ends.",
     "creekside-park":
       "Creekside Park is the newest village in The Woodlands and is in the regular service area, even though it's in Harris County. Its newer homes have light builder carpet upstairs, so clean the stairs and landing in the first year or two, then every 12 to 18 months.",
     shenandoah:

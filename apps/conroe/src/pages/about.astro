@@ -1,0 +1,30 @@
+---
+import { breadcrumbs, pageGraph } from "@carpet/seo"
+import Layout from "@carpet/ui/Layout.astro"
+import Prose from "@carpet/ui/Prose.astro"
+import Updated from "@carpet/ui/Updated.astro"
+import { site } from "../site.config"
+
+// Who runs the site and what happens to a request. Copy lives in src/about.ts.
+const about = site.about!
+const title = `${about.heading} | ${site.name}`
+const updated = about.updated ?? site.updated
+const jsonld = pageGraph(
+  site,
+  { path: "/about", title, description: about.summary, updated },
+  breadcrumbs(site, [
+    { name: "Home", path: "/" },
+    { name: about.heading, path: "/about" },
+  ])
+)
+---
+
+<Layout site={site} title={title} description={about.summary} path="/about" jsonld={jsonld}>
+  <section class="section">
+    <div class="wrap">
+      <h1>{about.heading}</h1>
+      <Updated date={updated} />
+      <Prose site={site} paragraphs={about.intro} sections={about.sections} />
+    </div>
+  </section>
+</Layout>
