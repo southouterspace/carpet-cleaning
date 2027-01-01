@@ -16,8 +16,8 @@
  * Every report is saved under .lighthouseci/runs/<site>/.
  * Exits 1 with one line per failed assertion and a local repro command.
  */
-import { availableParallelism } from "node:os"
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { availableParallelism, tmpdir } from "node:os"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { fork } from "node:child_process"
 import { createRequire } from "node:module"
 import { join } from "node:path"
@@ -155,6 +155,7 @@ async function pool(tasks, size) {
         child.send({ url, settings, out })
       })
     try {
+      if (warmUp) await run(warmUp.url, warmUp.settings, join(warmUp.dir, `run-${child.pid}.json`))
       while (next < tasks.length) {
         const i = next++
         results[i] = await tasks[i](run)
@@ -183,6 +184,7 @@ if (listOnly) {
 const { FallbackServer, getAllAssertionResults } = await loadLhci()
 const started = Date.now()
 const servers = new Map()
+let warmUp
 const lhrsBySite = new Map()
 try {
   for (const site of sites) {
@@ -193,6 +195,14 @@ try {
     servers.set(site, server)
     lhrsBySite.set(site, [])
   }
+
+  // A fresh machine's first Lighthouse run is slow (cold Chrome, image decoder
+  // and disk caches): on CI its median blocking time was 206ms against 0ms for
+  // later runs, and a blank warm-up page didn't fix it for sites with a hero
+  // photo. So each worker first loads the first page of the plan once and
+  // throws that run away, whatever it scores; every scored run comes after.
+  const first = plan[0]
+  warmUp = { dir: mkdtempSync(join(tmpdir(), "lighthouse-warm-up-")), url: `http://127.0.0.1:${servers.get(first.site).port}${first.path}`, settings: readConfig(first.site).settings }
 
   const tasks = plan.map(({ site, path, run: n }) => async (run) => {
     const saved = join(root, ".lighthouseci", "runs", site)
@@ -219,7 +229,7 @@ try {
 
   const seconds = ((Date.now() - started) / 1000).toFixed(1)
   if (manifestPath) writeFileSync(manifestPath, runs.map(({ site, path }) => `${site} ${path}\n`).sort().join(""))
-  console.log(`Lighthouse: ${runs.length} run(s) of ${new Set(runs.map((r) => r.site + r.path)).size} page(s) on ${sites.length} site(s) in ${seconds}s, ${jobs} at a time`)
+  console.log(`Lighthouse: ${runs.length} run(s) of ${new Set(runs.map((r) => r.site + r.path)).size} page(s) on ${sites.length} site(s) in ${seconds}s, ${jobs} at a time, after 1 unscored warm-up run per worker`)
   if (failures.length) {
     for (const line of failures) console.log(`FAIL ${line}`)
     const failedSites = [...new Set(failures.map((l) => l.split(/[/ ]/)[1]))]
