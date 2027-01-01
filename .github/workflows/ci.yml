@@ -69,7 +69,7 @@ jobs:
     # time: Total Blocking Time is measured CPU time, and on this 2-core runner
     # 4 pages at a time failed 75 of 273 runs, 2 at a time failed 13 of 18 sites.
     if: github.event.pull_request.draft != true
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     strategy:
       fail-fast: false
       matrix:
@@ -85,11 +85,15 @@ jobs:
           path: apps/*/node_modules/.astro
           key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
           restore-keys: astro-assets-
+      - name: Chrome
+        run: |
+          which google-chrome google-chrome-stable chromium chromium-browser || true
+          nproc; lscpu | grep -E 'Model name|Thread|Core'
       - name: Build this shard's sites
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
           bun run build --output-logs=errors-only $(printf -- '--filter=@carpet/%s ' $sites)
-      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 1 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
+      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 2 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -98,6 +102,7 @@ jobs:
             lighthouse-manifest-${{ matrix.shard }}.txt
             .lighthouseci/runs/
           retention-days: 7
+          include-hidden-files: true
           if-no-files-found: ignore
 
   ci:
