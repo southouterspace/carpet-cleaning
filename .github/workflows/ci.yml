@@ -66,11 +66,12 @@ jobs:
   lighthouse:
     # Every site must keep 100 in every Lighthouse category. One site per shard;
     # `ci` fails unless the shards ran every configured page.
-    # Total Blocking Time is measured CPU time, so pages at a time must not
-    # exceed real cores. The x64 runner has 2 (4 at a time failed 75 of 273
-    # runs); this ARM runner has 4, and 2 at a time passes with margin.
+    # One page at a time, on the same runner and Chrome as before sharding:
+    # Total Blocking Time is measured CPU time, so parallel pages (4 at a time
+    # failed 75 of 273 runs here; 2 at a time on ARM failed a good page) or a
+    # faster CPU would change what the check measures.
     if: github.event.pull_request.draft != true
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -86,31 +87,11 @@ jobs:
           path: apps/*/node_modules/.astro
           key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
           restore-keys: astro-assets-
-      # ARM runners have no Chrome. Chromium comes from Playwright; main saves it, PRs only restore it.
-      - id: chromium
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.66.1
-      - if: steps.chromium.outputs.cache-hit != 'true'
-        run: bunx playwright@1.66.1 install chromium
-      - if: github.ref == 'refs/heads/main' && steps.chromium.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.66.1
-      - name: Point Lighthouse at Chromium and let its sandbox start
-        # Ubuntu 24.04 blocks the user namespaces Chromium's sandbox needs; allow them rather than run unsandboxed.
-        run: |
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          chrome=$(find ~/.cache/ms-playwright -path '*chrome-linux*/chrome' -type f | head -1)
-          test -x "$chrome" || { echo "FAIL no Chromium under ~/.cache/ms-playwright"; exit 1; }
-          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
       - name: Build this shard's sites
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)
           bun run build --output-logs=errors-only $(printf -- '--filter=@carpet/%s ' $sites)
-      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 2 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
+      - run: node scripts/lighthouse.mjs --shard ${{ matrix.shard }}/${{ strategy.job-total }} --jobs 1 --manifest lighthouse-manifest-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -129,6 +110,12 @@ jobs:
     needs: [typecheck, checks, lighthouse]
     runs-on: ubuntu-24.04
     steps:
+      - name: Not a re-run
+        # A check that passes only on a re-run has a bug. Push a fix instead.
+        if: github.run_attempt != 1
+        run: |
+          echo "FAIL this is attempt ${{ github.run_attempt }}; re-runs are not accepted. Push a commit that fixes the flaky or failing check."
+          exit 1
       - name: Every job passed
         env:
           NEEDS: ${{ toJSON(needs) }}

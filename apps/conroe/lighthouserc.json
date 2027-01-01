@@ -61,10 +61,6 @@
           }
         ]
       }
-    },
-    "upload": {
-      "target": "filesystem",
-      "outputDir": ".lighthouseci"
     }
   }
 }

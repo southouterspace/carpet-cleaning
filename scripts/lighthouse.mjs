@@ -70,11 +70,29 @@ const listOnly = args.includes("--list")
 const named = args.filter((a) => !a.startsWith("--"))
 
 /** Every site with a Lighthouse config, sorted so shards are stable. */
+/**
+ * Every site, sorted so shards are stable. A site is any app with an Astro
+ * config; each must have a lighthouserc.json, and no other lhci config file
+ * (lhci would read those, this runner would not).
+ */
 export function allSites() {
-  return readdirSync(join(root, "apps"))
-    .filter((site) => existsSync(join(root, "apps", site, "lighthouserc.json")))
-    .sort()
+  const apps = readdirSync(join(root, "apps")).sort()
+  for (const app of apps) {
+    const files = readdirSync(join(root, "apps", app))
+    const other = files.filter((f) => /^\.?lighthouserc\./.test(f) && f !== "lighthouserc.json")
+    if (other.length) throw new Error(`apps/${app}: rename ${other.join(", ")} to lighthouserc.json; this runner reads only that file`)
+    if (files.includes("astro.config.mjs") && !files.includes("lighthouserc.json")) {
+      throw new Error(`apps/${app}: every site needs a lighthouserc.json (copy one from another site)`)
+    }
+  }
+  return apps.filter((app) => existsSync(join(root, "apps", app, "lighthouserc.json")))
 }
+
+// Only options this runner applies exactly as lhci does. Anything else is
+// refused, so a config can never ask for a check that silently doesn't run.
+const COLLECT_KEYS = new Set(["staticDistDir", "url", "numberOfRuns", "settings"])
+const SETTINGS_KEYS = new Set(["disableFullPageScreenshot", "chromeFlags"])
+const ASSERT_KEYS = new Set(["aggregationMethod", "assertions", "preset"])
 
 function pickSites() {
   const sites = allSites()
@@ -87,12 +105,21 @@ function pickSites() {
 }
 
 function readConfig(site) {
-  const { ci } = JSON.parse(readFileSync(join(root, "apps", site, "lighthouserc.json"), "utf8"))
-  const { staticDistDir, url: paths, numberOfRuns = 1, settings = {} } = ci.collect
-  const known = new Set(["staticDistDir", "url", "numberOfRuns", "settings"])
-  const unknown = Object.keys(ci.collect).filter((k) => !known.has(k))
-  // An option this runner doesn't apply would be silently ignored; refuse instead.
-  if (unknown.length) throw new Error(`apps/${site}/lighthouserc.json: unsupported collect option(s) ${unknown.join(", ")}`)
+  const file = `apps/${site}/lighthouserc.json`
+  const { ci } = JSON.parse(readFileSync(join(root, file), "utf8"))
+  // lhci's default is 3 runs; keep it.
+  const { staticDistDir, url: paths, numberOfRuns = 3, settings = {} } = ci.collect
+  const refuse = (where, keys, known) => {
+    const unknown = Object.keys(keys).filter((k) => !known.has(k))
+    if (unknown.length) throw new Error(`${file}: ${where} ${unknown.join(", ")} not supported by scripts/lighthouse.mjs (supported: ${[...known].join(", ")})`)
+  }
+  refuse("ci has", ci, new Set(["collect", "assert"]))
+  refuse("ci.collect has", ci.collect, COLLECT_KEYS)
+  refuse("ci.collect.settings has", settings, SETTINGS_KEYS)
+  refuse("ci.assert has", ci.assert ?? {}, ASSERT_KEYS)
+  if (!Array.isArray(paths) || paths.length === 0) throw new Error(`${file}: ci.collect.url must list at least one page`)
+  if (!Number.isInteger(numberOfRuns) || numberOfRuns < 1) throw new Error(`${file}: ci.collect.numberOfRuns must be 1 or more`)
+  if (!ci.assert?.assertions && !ci.assert?.preset) throw new Error(`${file}: ci.assert needs assertions`)
   return { dist: join(root, "apps", site, staticDistDir), paths, numberOfRuns, settings, assert: ci.assert }
 }
 
@@ -147,11 +174,11 @@ const plan = sites.flatMap((site) => {
   return config.paths.flatMap((path) => Array.from({ length: config.numberOfRuns }, (_, run) => ({ site, path, run })))
 })
 
+if (!plan.length) throw new Error(`No pages to run (shard ${shard ?? "none"}, sites ${named.join(" ") || "all"})`)
 if (listOnly) {
   for (const { site, path } of plan) console.log(`${site} ${path}`)
   process.exit(0)
 }
-if (!plan.length) throw new Error(`No pages to run (shard ${shard ?? "none"}, sites ${named.join(" ") || "all"})`)
 
 const { FallbackServer, getAllAssertionResults } = await loadLhci()
 const started = Date.now()
