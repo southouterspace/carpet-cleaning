@@ -1,10 +1,18 @@
 ---
-/** Shared Layout plus this site's own look (site.css). Every page uses this. */
+/**
+ * Shared Layout plus this site's own look (site.css). With the redesign flag
+ * on, the "Panel schedule" look (redesign.css) is inlined after it.
+ */
 import Layout from "@carpet/ui/Layout.astro"
+import RedesignCss from "@carpet/ui/RedesignCss.astro"
 import "../styles/site.css"
+import redesignCss from "../styles/redesign.css?raw"
 
 type Props = Parameters<typeof Layout>[0]
 const props = Astro.props
 ---
 
-<Layout {...props}><slot /></Layout>
+<Layout {...props}>
+  <RedesignCss slot="head" site={props.site} css={redesignCss} />
+  <slot />
+</Layout>

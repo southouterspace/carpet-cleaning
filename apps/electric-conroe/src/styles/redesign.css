@@ -1,0 +1,41 @@
+/*
+ * Conroe electrician "Panel schedule" look (redesign flag): dark graphite
+ * navy with Oak Ridge HS red and blue; white quote form card. Condensed
+ * system headings and monospace labels. Dark on every page.
+ */
+html:root {
+  --accent: #c8102e;
+  --accent-dark: #8f0b21;
+  --ink: #eef0f1;
+  --ink-soft: #aab3bb;
+  --bg: #0f1626;
+  --bg-soft: #131c30;
+  --line: #2e3d5c;
+  --radius: 2px;
+  --max: 75rem;
+  --display: "Helvetica Neue", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+html:root h1, html:root h2, html:root h3 { font-family: var(--display); font-stretch: condensed; }
+html:root h2 { text-transform: uppercase; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1; }
+html:root .section { padding: 4.5rem 0; }
+html:root a { color: #9cc0ff; }
+html:root a.btn { color: #fff; }
+html:root .btn { text-transform: uppercase; letter-spacing: .06em; font-family: var(--display); font-stretch: condensed; font-weight: 700; }
+html:root .btn--ghost { background: transparent; color: #fff; border-color: #fff; }
+html:root .card { background: #172138; border-color: var(--line); }
+html:root .card h3 a { color: var(--ink); }
+html:root .hdr { background: var(--bg); border-bottom-color: var(--line); }
+html:root .hdr .hdr__brand { color: var(--ink); }
+html:root .hdr .hdr__nav a { color: var(--ink-soft); font-family: var(--mono); font-size: .92rem; }
+html:root .hdr .hdr__nav a:hover { color: var(--ink); }
+html:root :focus-visible { outline-color: #9cc0ff; }
+html:root .eh { background: var(--bg); }
+html:root .tr__col { background: #172138; }
+html:root .qf, html:root .qf-done { --ink: #16181d; --ink-soft: #4a4f5a; --line: #d5d9e0; --bg-soft: #f3f4f6; color: #16181d; }
+html:root .qf a, html:root .qf-done a { color: #a00d24; }
+html:root .callbar { background: var(--bg); border-top-color: var(--line); }
+html:root .callbar .btn--ghost { background: transparent; }
+html:root .ftr { background: #0a0f1a; border-top-color: var(--line); }
+html:root #services .card { background: #172138; }
+html:root .st__tag, html:root .eh__kick, html:root .sp__id { color: #ff8a8f; }
