@@ -65,9 +65,10 @@ jobs:
 
   lighthouse:
     # Every site must keep 100 in every Lighthouse category. One site per shard;
-    # `ci` fails unless the shards ran every configured page. One page at a
-    # time: Total Blocking Time is measured CPU time, and on this 2-core runner
-    # 4 pages at a time failed 75 of 273 runs, 2 at a time failed 13 of 18 sites.
+    # `ci` fails unless the shards ran every configured page.
+    # Total Blocking Time is measured CPU time, so pages at a time must not
+    # exceed real cores. The x64 runner has 2 (4 at a time failed 75 of 273
+    # runs); this ARM runner has 4, and 2 at a time passes with margin.
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04-arm
     strategy:
@@ -85,13 +86,26 @@ jobs:
           path: apps/*/node_modules/.astro
           key: astro-assets-${{ hashFiles('bun.lock', 'apps/*/src/**/*.jpg', 'apps/*/src/**/*.jpeg', 'apps/*/src/**/*.png', 'apps/*/src/**/*.webp', 'apps/*/astro.config.mjs') }}
           restore-keys: astro-assets-
-      - name: Chrome
+      # ARM runners have no Chrome. Chromium comes from Playwright; main saves it, PRs only restore it.
+      - id: chromium
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.66.1
+      - if: steps.chromium.outputs.cache-hit != 'true'
+        run: bunx playwright@1.66.1 install chromium
+      - if: github.ref == 'refs/heads/main' && steps.chromium.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.66.1
+      - name: Point Lighthouse at Chromium and let its sandbox start
+        # Ubuntu 24.04 blocks the user namespaces Chromium's sandbox needs; allow them rather than run unsandboxed.
         run: |
-          nproc; lscpu | grep -E 'Model name|Thread|Core'
-          bunx playwright@1.66.1 install chromium
-          # Ubuntu 24.04 blocks the user namespaces Chromium's sandbox needs; allow them rather than run unsandboxed.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          echo "CHROME_PATH=$(find ~/.cache/ms-playwright -path '*chrome-linux*/chrome' -type f | head -1)" >> "$GITHUB_ENV"
+          chrome=$(find ~/.cache/ms-playwright -path '*chrome-linux*/chrome' -type f | head -1)
+          test -x "$chrome" || { echo "FAIL no Chromium under ~/.cache/ms-playwright"; exit 1; }
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
       - name: Build this shard's sites
         run: |
           sites=$(node scripts/lighthouse.mjs --list --shard ${{ matrix.shard }}/${{ strategy.job-total }} | cut -d' ' -f1 | sort -u)

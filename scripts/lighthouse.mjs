@@ -12,7 +12,7 @@
  *   node scripts/lighthouse.mjs conroe willis   only these sites
  *   node scripts/lighthouse.mjs --shard 2/6     the second of six site groups (CI)
  *   node scripts/lighthouse.mjs --list          print "site page" for every run, run nothing
- * Options: --jobs N (pages at once, default: CPU cores), --manifest FILE (write the pages run).
+ * Options: --jobs N (pages at once, default: half the logical CPUs), --manifest FILE (write the pages run).
  * Every report is saved under .lighthouseci/runs/<site>/.
  * Exits 1 with one line per failed assertion and a local repro command.
  */
@@ -61,7 +61,10 @@ const option = (name) => {
   return value
 }
 const shard = option("--shard")
-const jobs = Number(option("--jobs") ?? availableParallelism())
+// Total Blocking Time is measured CPU time: more pages at once than real cores
+// slows every page and fails good sites. Half the logical CPUs is safe on
+// machines with 2 threads per core; raise it only where cores aren't shared.
+const jobs = Number(option("--jobs") ?? Math.max(1, Math.floor(availableParallelism() / 2)))
 const manifestPath = option("--manifest")
 const listOnly = args.includes("--list")
 const named = args.filter((a) => !a.startsWith("--"))
