@@ -1,0 +1,88 @@
+---
+/**
+ * Willis "Two sides" hero (redesign flag). A diptych: the in-town photo on
+ * one side, the lake shore drawn in SVG on the other, split by an I-45 lane
+ * stripe; then a purple band with the heading, lead and buttons.
+ */
+import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  /** The page's h1: a short keyword line above the display heading. */
+  kicker: string
+  heading: string
+  lead: string
+  notes?: string[]
+}
+const { site, kicker, heading, lead, notes = [] } = Astro.props
+const phone = callNumber(site)
+---
+
+<section class="dp" aria-labelledby="dp-h">
+  <div class="dp__pair">
+    <figure class="dp__side dp__side--town">
+      <slot name="photo" />
+      <figcaption class="dp__tag"><b>In town, along I-45</b><span>New builds in The Woodlands Hills</span></figcaption>
+    </figure>
+    <div class="dp__road" aria-hidden="true"></div>
+    <figure class="dp__side dp__side--lake">
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect width="400" height="260" fill="#d9e8f0" />
+        <path d="M0 150 C 90 132 170 170 260 150 S 360 138 400 146 V260 H0Z" fill="#7fa9c3" />
+        <path d="M0 184 C 110 170 200 196 300 182 S 380 176 400 180 V260 H0Z" fill="#4d7895" />
+        <path d="M0 152 L18 112 L30 140 L44 96 L60 138 L74 104 L90 144 L104 118 L118 146 L136 100 L152 142 L166 120 L178 148 Z" fill="#2b3a2f" />
+        <path d="M250 150 L266 118 L278 146 L292 108 L308 144 L322 124 L336 148 L352 114 L368 146 L384 126 L400 148 Z" fill="#2b3a2f" />
+        <rect x="196" y="140" width="58" height="8" fill="#5b4636" />
+      </svg>
+      <figcaption class="dp__tag"><b>East shore of Lake Conroe</b><span>Lake homes in Seven Coves and Point Aquarius</span></figcaption>
+    </figure>
+  </div>
+  <div class="dp__band">
+    <div class="wrap dp__grid">
+      <div><h1 id="dp-h" class="dp__kicker">{kicker}</h1><p class="dp__display">{heading}</p></div>
+      <div>
+        <p class="dp__lead">{lead}</p>
+        <div class="dp__cta">
+          {site.flags.quoteForm && <a class="dp__btn" href="#quote">Get a price</a>}
+          {phone && <a class="dp__btn dp__btn--line" href={`tel:${phone}`}>Call {formatPhone(phone)}</a>}
+        </div>
+        {notes.length > 0 && <ul class="dp__notes">{notes.map((n) => <li>{n}</li>)}</ul>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dp__pair { display: grid; grid-template-columns: 1fr 10px 1fr; height: 13rem; background: #e2ddd0; }
+  .dp__side { position: relative; margin: 0; overflow: hidden; }
+  .dp__side :global(picture), .dp__side :global(img), .dp__side svg { display: block; width: 100%; height: 100%; }
+  .dp__side :global(img) { object-fit: cover; object-position: 70% 55%; border-radius: 0; }
+  .dp__road { background: repeating-linear-gradient(180deg, #f2c230 0 22px, #0f1c2a 22px 40px); }
+  .dp__tag { position: absolute; left: .5rem; right: .5rem; bottom: .5rem; background: #fff; padding: .45rem .6rem; color: var(--ink); }
+  .dp__tag b { display: block; font: 700 .95rem/1.15 var(--display); }
+  .dp__tag span { display: none; color: var(--ink-soft); font-size: .85rem; }
+  .dp__band { background: var(--accent); color: #fff; padding: 2rem 0 2.5rem; }
+  .dp .dp__kicker { font-family: var(--font); font-size: .85rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #ece4f7; margin: 0 0 .75rem; line-height: 1.3; }
+  .dp__display { font-family: var(--display); font-weight: 700; color: #fff; margin: 0 0 1rem; font-size: clamp(2.3rem, 5.6vw, 4.6rem); line-height: 1; }
+  .dp__lead { color: #ece4f7; font-size: 1.1rem; }
+  .dp__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+  .dp__btn { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1.4rem; background: #fff; color: var(--accent); border: 2px solid #fff; font-weight: 650; font-size: 1.05rem; text-decoration: none; }
+  .dp__btn:hover, .dp__btn:focus-visible { background: #ece4f7; }
+  .dp__btn--line { background: transparent; color: #fff; }
+  .dp :focus-visible { outline-color: #fff; }
+  .dp__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  .dp__notes li { padding-left: 1.1rem; position: relative; font-weight: 550; }
+  .dp__notes li::before { content: ""; position: absolute; left: 0; top: .6em; width: .55rem; height: .55rem; background: #f2c230; }
+  @media (min-width: 40rem) {
+    .dp__pair { height: 20rem; grid-template-columns: 1fr 14px 1fr; }
+    .dp__tag { left: 1.25rem; right: auto; bottom: 1.25rem; max-width: 20rem; padding: .8rem 1rem; }
+    .dp__tag b { font-size: 1.3rem; }
+    .dp__tag span { display: block; }
+  }
+  @media (min-width: 64rem) {
+    .dp__pair { height: clamp(24rem, 34vw, 32rem); }
+    .dp__band { padding: 3rem 0; }
+    .dp__grid { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem; align-items: start; }
+    .dp__display { margin: 0; }
+  }
+</style>

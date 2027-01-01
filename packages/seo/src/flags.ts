@@ -29,6 +29,11 @@ export const FLAG_DEFAULTS = {
    * slots with a real image render regardless of this flag.
    */
   photoPlaceholders: false,
+  /**
+   * The site's own redesigned layout (docs/redesign.md). Each live site gets
+   * its own art direction; turned on per site once it passes Lighthouse.
+   */
+  redesign: false,
 } satisfies Record<string, boolean>
 
 export type Flags = { [K in keyof typeof FLAG_DEFAULTS]: boolean }

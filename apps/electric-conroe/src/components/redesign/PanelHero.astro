@@ -1,0 +1,47 @@
+---
+/**
+ * Conroe electrician "Panel schedule" hero (redesign flag): dark ground with
+ * faint schematic grid, condensed uppercase display line, and the garage
+ * EV charger and panel photo on the right.
+ */
+import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  lead: string
+}
+const { site, lead } = Astro.props
+const phone = callNumber(site)
+---
+
+<section class="pn" aria-labelledby="pn-h">
+  <div class="wrap pn__grid">
+    <div class="pn__copy">
+      <h1 id="pn-h" class="pn__kicker">Electrician in Conroe, TX</h1>
+      <p class="pn__display">Breaker keeps <b>tripping?</b></p>
+      <p class="pn__lead">{lead}</p>
+      <div class="pn__cta">
+        {phone && <a class="btn" href={`tel:${phone}`}>Call {formatPhone(phone)}</a>}
+        {site.flags.quoteForm && <a class="btn" href="#quote">Describe the problem</a>}
+      </div>
+    </div>
+    <div class="pn__photo"><slot name="photo" /></div>
+  </div>
+</section>
+
+<style>
+  .pn { border-bottom: 1px solid var(--line); background-image: linear-gradient(#1a2440 1px, transparent 1px), linear-gradient(90deg, #1a2440 1px, transparent 1px); background-size: 40px 40px; }
+  .pn__grid { display: grid; gap: 1.75rem; padding-top: 2rem; padding-bottom: 2.5rem; align-items: center; }
+  .pn .pn__kicker { font: 600 .85rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #ff8a8f; margin: 0 0 .75rem; }
+  .pn__display { font-family: var(--display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .95; margin: 0 0 1.25rem; color: var(--ink); }
+  .pn__display b { color: #ff6b72; }
+  .pn__lead { color: var(--ink-soft); font-size: 1.1rem; max-width: 34rem; }
+  .pn__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .pn__photo { border: 10px solid #22304d; aspect-ratio: 16 / 10; overflow: hidden; }
+  .pn__photo :global(picture) { display: block; height: 100%; }
+  .pn__photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; border-radius: 0; }
+  @media (min-width: 60rem) {
+    .pn__grid { grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 4.5rem; padding-bottom: 4.5rem; }
+    .pn__photo { aspect-ratio: 1; }
+  }
+</style>

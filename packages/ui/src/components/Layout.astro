@@ -55,6 +55,7 @@ const themeCss = `:root{--accent:${site.theme.accent};--accent-dark:${site.theme
     <meta name="geo.placename" content={site.city} />
     <style set:html={themeCss}></style>
     {jsonld && <script type="application/ld+json" set:html={jsonld} />}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

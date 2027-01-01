@@ -1,0 +1,48 @@
+---
+/**
+ * Montgomery redesign: an example rental turnover week, Monday to Sunday,
+ * showing when the request, price, checkout and clean happen.
+ */
+const days = [
+  { d: "Mon", note: "Request sent, with photos", tone: "" },
+  { d: "Tue", note: "Price comes back", tone: "soft" },
+  { d: "Wed", note: "", tone: "" },
+  { d: "Thu", note: "", tone: "" },
+  { d: "Fri", note: "", tone: "" },
+  { d: "Sat", note: "Guests check out", tone: "soft" },
+  { d: "Sun", note: "Clean, then dry before the next group", tone: "on" },
+]
+---
+
+<section class="section tw" id="rentals" aria-labelledby="tw-h">
+  <div class="wrap">
+    <p class="lab">Rental turnovers</p>
+    <h2 id="tw-h">Plan the clean around the next check-in</h2>
+    <p class="tw__intro">Wet feet, sunscreen and sand, and a new group most summer weekends. Put the checkout and next check-in in the quote form's notes, and the cleaner plans the visit and the dry time around them.</p>
+    <ol class="tw__days" aria-label="Example turnover week">
+      {days.map((x) => (
+        <li class:list={[x.tone && `tw__${x.tone}`]}>
+          <b>{x.d}</b>
+          {x.note && <span>{x.note}</span>}
+        </li>
+      ))}
+    </ol>
+    <p class="tw__fine">An example week. Days and times are agreed with the cleaner. <a href="/services/lake-house-rental-cleaning">Lake house and rental turnovers</a></p>
+  </div>
+</section>
+
+<style>
+  .tw { background: var(--bg-soft); }
+  .tw__intro { max-width: 40rem; color: var(--ink-soft); }
+  .tw__days { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 2px; background: var(--line); border: 2px solid var(--line); }
+  .tw__days li { background: #fbf8f3; padding: .8rem 1rem; display: flex; gap: 1rem; align-items: baseline; }
+  .tw__days b { font-family: var(--display); font-stretch: condensed; font-weight: 700; font-size: 1.15rem; letter-spacing: .1em; text-transform: uppercase; min-width: 3rem; }
+  .tw__days span { font-size: .95rem; line-height: 1.35; }
+  .tw__days .tw__soft { background: #f3e7c4; }
+  .tw__days .tw__on { background: #4b2e83; color: #fff; }
+  .tw__fine { font-size: .9rem; color: var(--ink-soft); margin-top: .75rem; }
+  @media (min-width: 52rem) {
+    .tw__days { grid-template-columns: repeat(7, 1fr); }
+    .tw__days li { flex-direction: column; gap: .4rem; min-height: 9rem; padding: 1rem; }
+  }
+</style>

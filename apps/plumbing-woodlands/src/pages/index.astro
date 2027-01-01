@@ -4,6 +4,9 @@ import Facts from "@carpet/ui/Facts.astro"
 import Faq from "@carpet/ui/Faq.astro"
 import QuoteForm from "@carpet/ui/QuoteForm.astro"
 import Page from "../components/Page.astro"
+import SitePhoto from "@carpet/ui/SitePhoto.astro"
+import FieldHero from "../components/redesign/FieldHero.astro"
+import Plates from "../components/redesign/Plates.astro"
 import Hero from "../components/Hero.astro"
 import ServiceRows from "../components/ServiceRows.astro"
 import Areas from "../components/Areas.astro"
@@ -28,16 +31,34 @@ const villages = [
 ---
 
 <Page site={site} title={title} description={description} path="/" jsonld={jsonld}>
-  <Hero
-    site={site}
-    heading="Plumbers for The Woodlands, TX"
-    lead="Slab leaks, attic water heaters, polybutylene and the roots of fifty-year-old pines. Tell us what's happening and a local plumber gets back to you about a time and a price."
-    villages={villages}
-    photo={photos.hero}
-  />
-  <Facts site={site} heading="Plumbing in The Woodlands at a glance" />
-  <ServiceRows site={site} heading="What we fix" />
-  <QuoteForm site={site} />
+  {site.flags.redesign ? (
+    <>
+      <FieldHero
+        site={site}
+        villages={villages}
+        lead="Slab leaks, attic water heaters, polybutylene repipes, drains and sewer lines. Send what you're seeing and a local plumber gets back to you with a time and a price."
+      >
+        {photos.hero.image && <SitePhoto slot="photo" site={site} photo={photos.hero} priority sizes="(min-width: 74rem) 1152px, 100vw" />}
+      </FieldHero>
+      <Plates />
+      <ServiceRows site={site} heading="What we fix" />
+      <QuoteForm site={site} />
+      <Facts site={site} heading="Plumbing in The Woodlands at a glance" />
+    </>
+  ) : (
+    <>
+      <Hero
+        site={site}
+        heading="Plumbers for The Woodlands, TX"
+        lead="Slab leaks, attic water heaters, polybutylene and the roots of fifty-year-old pines. Tell us what's happening and a local plumber gets back to you about a time and a price."
+        villages={villages}
+        photo={photos.hero}
+      />
+      <Facts site={site} heading="Plumbing in The Woodlands at a glance" />
+      <ServiceRows site={site} heading="What we fix" />
+      <QuoteForm site={site} />
+    </>
+  )}
   <Faq faqs={site.faqs} heading="Woodlands plumbing questions" />
   <Areas site={site} />
 </Page>

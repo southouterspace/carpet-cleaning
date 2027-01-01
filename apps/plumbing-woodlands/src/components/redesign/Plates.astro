@@ -1,0 +1,70 @@
+---
+/**
+ * Woodlands plumber redesign: three field-guide "plates", simple cutaway
+ * drawings of the signs of a slab leak, polybutylene pipe and a failing
+ * attic water heater, each linking to its service page.
+ */
+---
+
+<section class="section pl" aria-labelledby="pl-h">
+  <div class="wrap">
+    <p class="pl__kicker">Plates</p>
+    <h2 id="pl-h">How to read the signs</h2>
+    <div class="pl__grid">
+      <figure class="pl__fig">
+        <svg viewBox="0 0 480 240" role="img" aria-label="Cutaway: a hot-water line leaking under the slab warms the floor above it">
+          <rect width="480" height="240" fill="#fff" />
+          <rect y="60" width="480" height="70" fill="#e3e6ea" />
+          <rect y="130" width="480" height="110" fill="#d9ccb4" />
+          <line x1="0" y1="172" x2="480" y2="172" stroke="#b5703f" stroke-width="8" />
+          <circle cx="262" cy="172" r="18" fill="none" stroke="#2f7a4a" stroke-width="3" stroke-dasharray="4 4" />
+          <path d="M262 150 C 258 120 268 96 262 64" stroke="#2f7a4a" stroke-width="2" fill="none" />
+          <rect x="222" y="52" width="80" height="10" fill="#f3c9a4" />
+          <text x="312" y="48">warm spot on tile</text>
+          <text x="12" y="52">floor</text>
+          <text x="12" y="124">slab</text>
+          <text x="12" y="208">hot-water line</text>
+        </svg>
+        <figcaption><b>Plate I. Slab leak</b><span>Warm floor, moving meter</span><p>A warm patch on tile, a jump in the water bill, or a meter that turns with every tap off. Note the room and send a photo.</p><a href="/services/slab-leak-repair">Slab leak repair</a></figcaption>
+      </figure>
+      <figure class="pl__fig">
+        <svg viewBox="0 0 480 240" role="img" aria-label="Drawing of gray polybutylene pipe stamped PB2110">
+          <rect width="480" height="240" fill="#fff" />
+          <path d="M20 122 C 140 62, 220 182, 460 112" stroke="#9aa0a6" stroke-width="22" fill="none" stroke-linecap="round" />
+          <text x="132" y="66">gray, flexible plastic</text>
+          <text x="292" y="200">stamped PB2110</text>
+          <line x1="330" y1="184" x2="322" y2="134" stroke="#1d2116" stroke-width="1.5" />
+        </svg>
+        <figcaption><b>Plate II. Polybutylene</b><span>Late 1970s to mid-1990s homes</span><p>Gray plastic pipe at the water heater, under sinks or where the main comes in. "PB2110" on the pipe confirms it.</p><a href="/services/polybutylene-repiping">Polybutylene repiping</a></figcaption>
+      </figure>
+      <figure class="pl__fig">
+        <svg viewBox="0 0 480 240" role="img" aria-label="Cutaway: an attic water heater standing in a drain pan above a ceiling">
+          <rect width="480" height="240" fill="#fff" />
+          <path d="M0 80 L240 20 L480 80Z" fill="#eef0f2" />
+          <rect x="196" y="70" width="88" height="120" rx="8" fill="#c9ced4" />
+          <rect x="176" y="186" width="128" height="12" fill="#8d959e" />
+          <rect x="0" y="198" width="480" height="10" fill="#d9ccb4" />
+          <path d="M214 198 q6 14 0 24" stroke="#2f7a4a" stroke-width="3" fill="none" />
+          <text x="300" y="120">water heater</text>
+          <text x="312" y="184">drain pan</text>
+          <text x="12" y="232">ceiling below</text>
+        </svg>
+        <figcaption><b>Plate III. Attic water heater</b><span>Water or rust in the pan</span><p>Many Woodlands heaters sit in the attic. A wet or rusty pan, or a stain on the ceiling below, means look now.</p><a href="/services/water-heaters">Water heaters</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pl__kicker { font-size: .85rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 0 0 .5rem; }
+  .pl__grid { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  .pl__fig { margin: 0; background: #fff; border: 1px solid var(--line); padding: .75rem; }
+  .pl__fig svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .pl__fig text { font: italic 15px var(--serif); fill: #1d2116; }
+  .pl__fig figcaption { padding: .9rem .25rem .25rem; }
+  .pl__fig b { display: block; font-family: var(--serif); font-size: 1.2rem; }
+  .pl__fig span { display: block; font-variant: small-caps; letter-spacing: .04em; color: var(--ink-soft); }
+  .pl__fig p { margin: .5rem 0; color: var(--ink-soft); font-size: .95rem; }
+  .pl__fig a { display: inline-block; padding: .3rem 0; font-weight: 650; }
+  @media (min-width: 56rem) { .pl__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

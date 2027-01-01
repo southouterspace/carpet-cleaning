@@ -1,0 +1,75 @@
+---
+/**
+ * Willis redesign: service area as a not-to-scale diagram (I-45, the lake,
+ * the neighborhoods) beside the list of area pages, towns and ZIP codes.
+ * Positions follow real geography: the lake neighborhoods are west of town
+ * and I-45, The Woodlands Hills is southwest of downtown.
+ */
+import type { SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+}
+const { site } = Astro.props
+const { towns, zips, neighborhoods } = site.serviceArea
+const pageFor = (name: string) => site.areas?.find((a) => a.name === name)
+---
+
+<section class="section rm" id="areas" aria-labelledby="areas-h">
+  <div class="wrap rm__grid">
+    <div>
+      <p class="lab">Service area</p>
+      <h2 id="areas-h">From the lake to the interstate</h2>
+      <dl class="rm__list">
+        <dt>Willis neighborhoods</dt>
+        <dd><ul>{neighborhoods.map((n) => {
+          const a = pageFor(n)
+          return <li>{a ? <a href={`/areas/${a.slug}`}>{n}</a> : n}</li>
+        })}</ul></dd>
+        <dt>Nearby towns</dt>
+        <dd>{towns.filter((t) => t !== site.city).join(", ")}</dd>
+        <dt>ZIP codes</dt>
+        <dd>{zips.join(", ")}</dd>
+      </dl>
+    </div>
+    <figure class="rm__map">
+      <svg viewBox="0 0 640 380" role="img" aria-labelledby="rm-t">
+        <title id="rm-t">Diagram of Willis: Lake Conroe neighborhoods to the west, downtown by I-45 to the east</title>
+        <rect width="640" height="380" fill="#fff" />
+        <path d="M0 0 H250 C 230 70 290 120 250 180 C 215 235 270 300 230 380 H0Z" fill="#b9d4e4" />
+        <path d="M120 150 C 150 140 185 150 200 170 C 180 185 150 185 120 175Z" fill="#fff" />
+        <line x1="470" y1="0" x2="470" y2="380" stroke="#0f1c2a" stroke-width="12" />
+        <line x1="470" y1="0" x2="470" y2="380" stroke="#f2c230" stroke-width="2" stroke-dasharray="14 10" />
+        <rect x="448" y="24" width="44" height="24" fill="#4f2683" />
+        <text x="470" y="41" text-anchor="middle" fill="#fff">I-45</text>
+        <g fill="#4f2683">
+          <circle cx="520" cy="170" r="8" /><circle cx="375" cy="250" r="8" />
+          <circle cx="255" cy="140" r="8" /><circle cx="160" cy="166" r="8" />
+        </g>
+        <g fill="#0f1c2a">
+          <text x="534" y="175">Downtown</text>
+          <text x="375" y="280" text-anchor="middle">The Woodlands Hills</text>
+          <text x="270" y="125">Seven Coves</text>
+          <text x="150" y="212" text-anchor="middle">Point Aquarius</text>
+          <text x="90" y="330" class="rm__water">Lake Conroe</text>
+        </g>
+      </svg>
+      <figcaption>Diagram, not to scale.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .rm__grid { display: grid; gap: 2rem; align-items: center; }
+  .rm__map { margin: 0; }
+  .rm__map svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .rm__map text { font: 600 17px var(--font); }
+  .rm__map .rm__water { font-style: italic; fill: #2f5874; }
+  .rm__map figcaption { color: var(--ink-soft); font-size: .9rem; margin-top: .4rem; }
+  .rm__list { margin: 1.25rem 0 0; }
+  .rm__list dt { font-weight: 700; padding-top: .8rem; }
+  .rm__list dd { margin: 0; padding-bottom: .8rem; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+  .rm__list ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .rm__list a { display: inline-block; padding: .4rem 0; font-weight: 650; }
+  @media (min-width: 60rem) { .rm__grid { grid-template-columns: 5fr 7fr; gap: 3rem; } }
+</style>

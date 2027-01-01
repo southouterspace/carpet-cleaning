@@ -1,0 +1,65 @@
+---
+/**
+ * Woodlands "Under the pines" hero (redesign flag): the photo runs full
+ * bleed with a large italic serif heading over a forest-green fade, and a
+ * white panel lists what to send for a price. On phones the photo is a band
+ * above a green block.
+ */
+import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  lead: string
+}
+const { site, lead } = Astro.props
+const phone = callNumber(site)
+---
+
+<section class="ph" aria-labelledby="ph-h">
+  <div class="ph__bg"><slot name="photo" /></div>
+  <div class="wrap ph__in">
+    <div class="ph__copy">
+      <h1 id="ph-h" class="ph__kicker">Carpet cleaning in The Woodlands, TX</h1>
+      <p class="ph__display">Clean carpet, <em>quiet</em> house.</p>
+      <p class="ph__lead">{lead}</p>
+    </div>
+    {site.flags.quoteForm && (
+      <aside class="ph__panel" aria-labelledby="ph-p">
+        <h2 id="ph-p">Get a price first</h2>
+        <dl>
+          <div><dt>Village</dt><dd>Which of the eight</dd></div>
+          <div><dt>Rooms and stairs</dt><dd>Upstairs too</dd></div>
+          <div><dt>Pets</dt><dd>Spots to treat</dd></div>
+        </dl>
+        <a class="btn ph__btn" href="#quote">Start my quote</a>
+        {phone && <a class="ph__call" href={`tel:${phone}`}>Or call {formatPhone(phone)}</a>}
+      </aside>
+    )}
+  </div>
+</section>
+
+<style>
+  .ph { background: #173a22; color: #fff; }
+  .ph__bg :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 60%; border-radius: 0; }
+  .ph__in { display: grid; gap: 1.75rem; padding-top: 2rem; padding-bottom: 2.5rem; }
+  .ph .ph__kicker { font-family: var(--font); line-height: 1.3; font-size: .85rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #cfe3d3; margin: 0 0 .6rem; }
+  .ph__display { color: #fff; font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5.8rem); line-height: .98; margin: 0; }
+  .ph__display em { font-style: italic; color: #f4d9d4; }
+  .ph__lead { color: #e3eee5; font-size: 1.1rem; margin: 1rem 0 0; max-width: 34rem; }
+  .ph__panel { background: #fbf8f1; color: var(--ink); padding: 1.5rem; border-radius: 4px; }
+  .ph__panel h2 { font-size: 1.6rem; margin: 0 0 .75rem; color: var(--ink); }
+  .ph__panel dl { margin: 0 0 1.25rem; }
+  .ph__panel dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid #e2ddd0; }
+  .ph__panel dt { font-weight: 650; }
+  .ph__panel dd { margin: 0; color: var(--ink-soft); text-align: right; }
+  .ph__btn { width: 100%; }
+  .ph__call { display: inline-block; margin-top: .75rem; padding: .35rem 0; color: var(--accent-dark); font-weight: 650; }
+  @media (min-width: 64rem) {
+    .ph { position: relative; isolation: isolate; min-height: clamp(36rem, 52vw, 46rem); display: grid; align-items: end; }
+    .ph__bg { position: absolute; inset: 0; z-index: -1; }
+    .ph__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(16 42 24 / .94) 0, rgb(16 42 24 / .8) 40%, rgb(16 42 24 / 0) 72%); }
+    .ph__bg :global(picture) { display: block; height: 100%; }
+    .ph__bg :global(img) { height: 100%; aspect-ratio: auto; }
+    .ph__in { width: 100%; grid-template-columns: 1fr 22rem; align-items: end; gap: 3rem; padding-bottom: 3.5rem; }
+  }
+</style>

@@ -41,7 +41,7 @@ export const site: SiteConfig = {
   ],
   leadEndpoint: "/api/lead",
   turnstileSiteKey: "0x4AAAAAAF9mIQ55cQuaXFQr",
-  flags: resolveFlags({ photoUpload: true }, process.env),
+  flags: resolveFlags({ photoUpload: true, redesign: true }, process.env),
   theme: { accent: "#005a9c", accentDark: "#003a66" },
   services: withMoreContent([
     {

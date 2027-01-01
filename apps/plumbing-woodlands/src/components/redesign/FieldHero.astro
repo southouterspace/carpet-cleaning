@@ -1,0 +1,65 @@
+---
+/**
+ * Woodlands plumber "Field guide" hero (redesign flag): serif display line,
+ * a village-by-village card of when homes were built, and the photo as a
+ * wide plate underneath.
+ */
+import { callNumber, formatPhone, type SiteConfig } from "@carpet/seo"
+
+interface Props {
+  site: SiteConfig
+  lead: string
+  villages: { name: string; built: string; href?: string }[]
+}
+const { site, lead, villages } = Astro.props
+const phone = callNumber(site)
+---
+
+<section class="fg" aria-labelledby="fg-h">
+  <div class="wrap fg__grid">
+    <div>
+      <h1 id="fg-h" class="fg__kicker">Plumbers for The Woodlands, TX</h1>
+      <p class="fg__display">Know what's under the slab <em>before</em> you call.</p>
+      <p class="fg__lead">{lead}</p>
+      <div class="fg__cta">
+        {phone && <a class="btn" href={`tel:${phone}`}>Call {formatPhone(phone)}</a>}
+        {site.flags.quoteForm && <a class:list={["btn", { "btn--ghost": phone }]} href="#quote">Send the details</a>}
+      </div>
+    </div>
+    <aside class="fg__card" aria-labelledby="fg-v">
+      <h2 id="fg-v">Village by village</h2>
+      <p class="fg__note">When most homes went up, which tells you what pipe to expect.</p>
+      <dl>
+        {villages.map((v) => (
+          <div><dt>{v.href ? <a href={v.href}>{v.name}</a> : v.name}</dt><dd>{v.built}</dd></div>
+        ))}
+      </dl>
+    </aside>
+  </div>
+  <div class="wrap"><div class="fg__plate"><slot name="photo" /></div></div>
+</section>
+
+<style>
+  .fg { padding: 2.25rem 0 1rem; }
+  .fg__grid { display: grid; gap: 2rem; align-items: start; }
+  .fg .fg__kicker { font-family: var(--font); font-size: .85rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 0 0 .75rem; line-height: 1.3; }
+  .fg__display { font-family: var(--serif); font-weight: 600; font-size: clamp(2.3rem, 5.2vw, 4.2rem); line-height: 1.04; margin: 0 0 1rem; color: var(--ink); }
+  .fg__display em { color: var(--green); }
+  .fg__lead { font-size: 1.1rem; color: var(--ink-soft); max-width: 36rem; }
+  .fg__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .fg__card { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--accent); padding: 1.5rem; }
+  .fg__card h2 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .fg__note { color: var(--ink-soft); font-size: .95rem; }
+  .fg__card dl { margin: 0; }
+  .fg__card dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px dotted #b9bdc3; }
+  .fg__card dt { font-weight: 650; }
+  .fg__card dt a { display: inline-block; padding: .1rem 0; }
+  .fg__card dd { margin: 0; color: var(--ink-soft); font-variant: small-caps; letter-spacing: .03em; }
+  .fg__plate { margin-top: 2rem; border: 1px solid var(--line); padding: .5rem; background: #fff; }
+  .fg__plate :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; }
+  @media (min-width: 56rem) {
+    .fg { padding-top: 4rem; }
+    .fg__grid { grid-template-columns: 7fr 4fr; gap: 3rem; }
+    .fg__plate :global(img) { aspect-ratio: 16 / 7; object-position: 50% 55%; }
+  }
+</style>

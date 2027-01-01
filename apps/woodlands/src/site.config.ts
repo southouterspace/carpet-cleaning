@@ -57,7 +57,7 @@ export const site: SiteConfig = {
   leadEndpoint: "/api/lead",
   turnstileSiteKey: "0x4AAAAAAF9mIQ55cQuaXFQr",
   // Per-site flag overrides go in the first argument; FLAG_* env vars win at build time.
-  flags: resolveFlags({ photoUpload: true }, process.env),
+  flags: resolveFlags({ photoUpload: true, redesign: true }, process.env),
   theme: { accent: "#2b6a3d", accentDark: "#1c4a29" },
   // Longer sections and the extra services live in content.ts.
   services: withAnswers(withMoreContent([
